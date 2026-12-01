@@ -1,0 +1,9 @@
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles/polynomials.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles/test.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles/edit_cache.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles/rebuild_cache.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests/CMakeFiles/polynomials_tests.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests/CMakeFiles/elliptic_curves_tests.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests/CMakeFiles/test.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests/CMakeFiles/edit_cache.dir
+/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/elliptic_curves_tests.dir/elliptic_curves_tests.cpp.o -o elliptic_curves_tests  ../libpolynomials.a 

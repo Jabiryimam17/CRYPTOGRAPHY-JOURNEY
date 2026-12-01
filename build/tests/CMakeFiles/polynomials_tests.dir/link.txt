@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/polynomials_tests.dir/polynomials_tests.cpp.o -o polynomials_tests  ../libpolynomials.a 

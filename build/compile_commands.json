@@ -1,0 +1,44 @@
+[
+{
+  "directory": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build",
+  "command": "/usr/bin/c++  -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/polynomials.dir/src/polynomials/polynomial.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/polynomial.cpp",
+  "file": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/polynomial.cpp",
+  "output": "CMakeFiles/polynomials.dir/src/polynomials/polynomial.cpp.o"
+},
+{
+  "directory": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build",
+  "command": "/usr/bin/c++  -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/polynomials.dir/src/polynomials/polynomialmod.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/polynomialmod.cpp",
+  "file": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/polynomialmod.cpp",
+  "output": "CMakeFiles/polynomials.dir/src/polynomials/polynomialmod.cpp.o"
+},
+{
+  "directory": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build",
+  "command": "/usr/bin/c++  -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/algorithms.cpp",
+  "file": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/algorithms.cpp",
+  "output": "CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o"
+},
+{
+  "directory": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build",
+  "command": "/usr/bin/c++  -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/polynomials.dir/tests/polynomials_tests.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/polynomials_tests.cpp",
+  "file": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/polynomials_tests.cpp",
+  "output": "CMakeFiles/polynomials.dir/tests/polynomials_tests.cpp.o"
+},
+{
+  "directory": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build",
+  "command": "/usr/bin/c++  -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/fields/prime_field.cpp",
+  "file": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/fields/prime_field.cpp",
+  "output": "CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o"
+},
+{
+  "directory": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests",
+  "command": "/usr/bin/c++  -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/../include -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include -std=c++20 -o CMakeFiles/polynomials_tests.dir/polynomials_tests.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/polynomials_tests.cpp",
+  "file": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/polynomials_tests.cpp",
+  "output": "tests/CMakeFiles/polynomials_tests.dir/polynomials_tests.cpp.o"
+},
+{
+  "directory": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests",
+  "command": "/usr/bin/c++  -I/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include -std=c++20 -o CMakeFiles/elliptic_curves_tests.dir/elliptic_curves_tests.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/elliptic_curves_tests.cpp",
+  "file": "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/elliptic_curves_tests.cpp",
+  "output": "tests/CMakeFiles/elliptic_curves_tests.dir/elliptic_curves_tests.cpp.o"
+}
+]
