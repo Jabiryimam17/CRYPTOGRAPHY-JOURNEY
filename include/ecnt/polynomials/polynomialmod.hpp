@@ -42,6 +42,8 @@ class PolynomialMod {
 
         PolynomialMod operator()(const PolynomialMod &rhs) const;
 
+        PolynomialMod fast_composition( unsigned long long n) const;
+
         bool operator==(const PolynomialMod &rhs) const;
     };
 }

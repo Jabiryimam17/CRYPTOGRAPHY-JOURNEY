@@ -1,4 +1,5 @@
 #include <cassert>
+#include <cmath>
 #include <stdexcept>
 #include <cstdlib>
 #include <type_traits>
@@ -229,6 +230,17 @@ namespace ecnt::algorithms {
             for (size_t j{0}; j < m; j++) RES[i][j]=L[i][j]-R[i][j];
         }
         return RES;
+    }
+
+    std::vector<unsigned long long> prime_divisors(unsigned long long num) {
+        unsigned long long m= std::sqrt(num)+1;
+        std::vector<unsigned long long> res;
+        for (unsigned long long p{2}; p <= m; p++) {
+            if (num%p==0) res.push_back(p);
+            while (num%p==0) num/=p;
+        }
+        if (num!=1) res.push_back(num);
+        return res;
     }
 
     template ExtendedGcdResult<int> extended_gcd<int>(int a, int b);

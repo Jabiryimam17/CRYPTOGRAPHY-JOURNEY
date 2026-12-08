@@ -29,6 +29,7 @@ namespace ecnt::algorithms {
     template<typename G>
     G CRT(std::vector<G> values, std::vector<G> modules);
 
+    std::vector<unsigned long long> prime_divisors(unsigned long long num);
 
     template<typename I>
     Matrix<I> mul_matrix(Matrix<I>& L, Matrix<I>& R);
@@ -46,7 +47,8 @@ namespace ecnt::algorithms {
     Matrix<I> add_mat(Matrix<I>& L, Matrix<I>& R);
 
     template<typename I>
-    Matrix<I> sub_mat(Matrix<I>& L, Matrix<I>& R);
+    Matrix<I> sub_mat(Matrix<I>& L, Matrix<I>& R);4
+
 
 
 }

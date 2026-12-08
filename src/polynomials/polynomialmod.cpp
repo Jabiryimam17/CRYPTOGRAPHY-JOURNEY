@@ -107,6 +107,21 @@ namespace ecnt {
         return FR;
     }
 
+
+    template<typename F>
+    PolynomialMod<F> PolynomialMod<F>::fast_composition(unsigned long long n) const {
+        auto B{(*this)};
+        F _1{algorithms::lift_scalar(1, B[0])};
+        PolynomialMod<F> R{{_1-_1, _1}};
+        while (n) {
+            if (n&1) R=R(B);
+            n>>=1;
+            if (n) B=B(B);
+        }
+        return R;
+
+    };
+
     template<typename F>
     bool PolynomialMod<F>::operator==(const PolynomialMod &rhs) const {
         return this->modulus == rhs.modulus && this->value % rhs.modulus == rhs.value % rhs.modulus;
