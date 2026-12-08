@@ -2,6 +2,8 @@
 #pragma once
 #include <vector>
 
+template<typename I>
+using Matrix = std::vector<std::vector<I>>;
 #include "polynomial.hpp"
 namespace ecnt {
     template<typename F>
@@ -37,6 +39,8 @@ class PolynomialMod {
         PolynomialMod operator*(const F s) const;
 
         PolynomialMod inverse() const;
+
+        PolynomialMod operator()(const PolynomialMod &rhs) const;
 
         bool operator==(const PolynomialMod &rhs) const;
     };

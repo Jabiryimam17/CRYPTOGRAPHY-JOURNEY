@@ -1,3 +1,4 @@
+#include <cassert>
 #include <stdexcept>
 #include <cstdlib>
 #include <type_traits>
@@ -108,6 +109,126 @@ namespace ecnt::algorithms {
         }
 
         return is_negative ? -result : result;
+    }
+
+    template<typename I>
+    Matrix<I> mul_matrix(Matrix<I>& L, Matrix<I>& R) {
+        size_t n{L.size()}, m{L.front().size()};
+        assert(m==R.size());
+        size_t p{R.front().size()};
+        size_t N{1}, bound{std::max(std::max(n, p), m)};
+        while (N < bound) N<<=1;
+        auto A{pad_mat(L, N)}, B{pad_mat(R, N)};
+        Matrix<I> Z{strassen_square(A, B)};
+        Matrix<I> RES(n, std::vector<I>(p));
+        for (size_t i{0}; i < n; i++) {
+            for (size_t j{0}; j < p; j++) RES[i][j]=Z[i][j];
+        }
+        return RES;
+    }
+
+    template<typename I>
+    Matrix<I> strassen_square(Matrix<I>& L, Matrix<I>& R) {
+        size_t n{L.size()};
+        if (n==1) return Matrix<I>(1, std::vector<I>(1, L[0][0]*R[0][0]));
+        std::vector<std::vector<Matrix<I>>> quarters(2, std::vector<Matrix<I>>(4));
+        for (size_t i{0}; i < 4; i++) quarters[0][i]=cut_mat(L, i/2*n/2, i%2*n/2, n/2, n/2);
+        for (size_t i{0}; i < 4; i++) quarters[1][i]=cut_mat(R, i/2*n/2, i%2*n/2, n/2, n/2);
+        Matrix<I> SA{add_mat(quarters[0][2], quarters[0][3])}, TA{sub_mat(quarters[1][1],quarters[1][0])};
+        Matrix<I> SB{sub_mat(SA,quarters[0][0])}, TB{sub_mat(quarters[1][3], TA)};
+        Matrix<I> SC{sub_mat(quarters[0][0],quarters[0][2])}, TC{sub_mat(quarters[1][3], quarters[1][1])};
+        Matrix<I> SD{sub_mat(quarters[0][1],SB)}, TD{sub_mat(TB,quarters[1][2])};
+
+
+        Matrix<I> PA{strassen_square(quarters[0][0], quarters[1][0])};
+        Matrix<I> PB{strassen_square(quarters[0][1], quarters[1][2])};
+        Matrix<I> PC{strassen_square(SD, quarters[1][3])};
+        Matrix<I> PD{strassen_square(quarters[0][3],TD)};
+        Matrix<I> PE{strassen_square(SA,TA)};
+        Matrix<I> PF{strassen_square(SB, TB)};
+        Matrix<I> PG{strassen_square(SC,TC)};
+
+
+        Matrix<I> UA{add_mat(PA, PB)}, UB{add_mat(PA, PF)};
+        Matrix<I> UC{add_mat(UB,PG)},UD{add_mat(UB, PE)};
+        Matrix<I> UE{add_mat(UD, PC)},UF{sub_mat(UC, PD)};
+        Matrix<I> UG{add_mat(UC, PE)};
+
+        return join_quarters({UA, UE, UF, UG}, n);
+
+    }
+
+    template<typename I>
+    Matrix<I> mul_blocked(Matrix<I>& L, Matrix<I>& R, size_t m) {
+        size_t n{L.size()}, em{L.front().size()},p{R.size()}, q{R.front().size()};
+        assert(em==p);
+        Matrix<I> RES(n,std::vector<I>(q,I{0}));
+        for (size_t start{0}; start < q; start+=m) {
+            size_t  w{std::min(m,q-start)};
+            Matrix<I> block{cut_mat(R,0,start,p,w)};
+            Matrix<I> pro_block{mul_matrix(L, block)};
+
+            for (size_t i{0}; i < n; i++) {
+                for (size_t j{0}; j < w; j++)
+                    RES[i][start+j] = pro_block[i][j];
+            }
+        }
+        return RES;
+    }
+
+
+    template<typename I>
+    Matrix<I> pad_mat(Matrix<I>& mat, size_t  N) {
+        Matrix<I> nmat(N,std::vector<I>(N,I{0}));
+        for (size_t i{0}; i < mat.size(); i++) {
+            for (size_t j{0}; j < mat[i].size(); j++) nmat[i][j]=mat[i][j];
+        }
+
+        return nmat;
+    }
+
+    template<typename I>
+    static Matrix<I> cut_mat(Matrix<I>& mat, size_t si, size_t sj, size_t NR, size_t NC) {
+        Matrix<I> nmat(NR,std::vector<I>(NC, I{0}));
+        for (size_t i{0}; i < NR; i++) {
+            for (size_t j{0}; j < NC; j++) nmat[i][j]=mat[si+i][sj+j];
+        }
+        return nmat;
+    }
+
+    template<typename I>
+    static Matrix<I> join_quarters(std::vector<Matrix<I>> AD, size_t N) {
+        Matrix<I> nmat(N,std::vector<I>(N), I{0});
+        size_t NN{N/2};
+        for (size_t i{0}; i < N; i++) {
+            size_t id{i/NN};
+            for (size_t j{0}; j < N; j++) {
+                size_t jd{j/NN};
+                nmat[i][j]=AD[id*2+jd][i%NN][j%NN];
+            }
+        }
+        return nmat;
+    }
+    template<typename I>
+    Matrix<I> add_mat(Matrix<I>& L, Matrix<I>& R) {
+        size_t n{L.size()}, m{L.front().size()};
+        assert(n==R.size()&&m==R.front().size());
+        Matrix<I> RES(n,std::vector<I>(m));
+        for (size_t i{0}; i < n; i++) {
+            for (size_t j{0}; j < m; j++) RES[i][j]=L[i][j]+R[i][j];
+        }
+        return RES;
+    }
+
+    template<typename I>
+    Matrix<I> sub_mat(Matrix<I>& L, Matrix<I>& R) {
+        size_t n{L.size()}, m{L.front().size()};
+        assert(n==R.size()&&m==R.front().size());
+        Matrix<I> RES(n,std::vector<I>(m));
+        for (size_t i{0}; i < n; i++) {
+            for (size_t j{0}; j < m; j++) RES[i][j]=L[i][j]-R[i][j];
+        }
+        return RES;
     }
 
     template ExtendedGcdResult<int> extended_gcd<int>(int a, int b);

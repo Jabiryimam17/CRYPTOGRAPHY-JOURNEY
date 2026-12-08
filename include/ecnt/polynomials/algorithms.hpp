@@ -1,5 +1,7 @@
 #pragma once
 #include <vector>
+template<typename I>
+using Matrix = std::vector<std::vector<I>>;
 namespace ecnt::algorithms {
     template<typename I>
     struct ExtendedGcdResult {
@@ -26,6 +28,25 @@ namespace ecnt::algorithms {
 
     template<typename G>
     G CRT(std::vector<G> values, std::vector<G> modules);
+
+
+    template<typename I>
+    Matrix<I> mul_matrix(Matrix<I>& L, Matrix<I>& R);
+
+    template<typename I>
+    Matrix<I> strassen_square(Matrix<I>& L, Matrix<I>& R);
+
+    template<typename I>
+    Matrix<I> mul_blocked(Matrix<I>& L, Matrix<I>& R, size_t m);
+
+    template<typename I>
+    Matrix<I> pad_mat(Matrix<I>& mat, size_t N);
+
+    template<typename I>
+    Matrix<I> add_mat(Matrix<I>& L, Matrix<I>& R);
+
+    template<typename I>
+    Matrix<I> sub_mat(Matrix<I>& L, Matrix<I>& R);
 
 
 }

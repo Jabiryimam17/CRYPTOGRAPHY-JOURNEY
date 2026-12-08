@@ -1,7 +1,9 @@
+#include <cmath>
 #include <ecnt/polynomials/polynomialmod.hpp>
 #include <stdexcept>
 #include <ecnt/fields/prime_field.hpp>
 #include <ecnt/polynomials/algorithms.hpp>
+#include <cstdlib>
 
 namespace ecnt {
     template<typename F>
@@ -83,6 +85,26 @@ namespace ecnt {
         auto res{algorithms::extended_gcd(this->value, this->modulus)};
         if (res.g != Polynomial(F{1})) throw std::domain_error("Inverse not Found");
         return {res.u, this->modulus};
+    }
+
+    template<typename F>
+    PolynomialMod<F> PolynomialMod<F>::operator()(const PolynomialMod &rhs) const {
+        // assert(modulus==rhs.modulus);
+        size_t n{modulus.degree()};
+        size_t m= std::sqrt(n-1)+1;
+        Matrix<F> B(m, std::vector<F>(m, F{0}));
+        for (size_t i{0}; i < n; i++) B[i/m][i%m] = (*this).value[i];
+        Matrix<F> A(m, std::vector<F>(n, F{0}));
+        PolynomialMod<F> HP{{F{1}}, this->modulus};
+        for (size_t i{0}; i < m; i++) {
+            A[i]=HP.value.coefficients;
+            HP=HP*rhs;
+        }
+        Matrix<F> R{algorithms::mul_blocked(B, A, m)};
+        PolynomialMod<PolynomialMod<F>> BP(m-1, this->modulus);
+        for (size_t i{0}; i < m; i++) BP[i]=R[i];
+        PolynomialMod<F> FR(BP.evaluate(HP));
+        return FR;
     }
 
     template<typename F>
