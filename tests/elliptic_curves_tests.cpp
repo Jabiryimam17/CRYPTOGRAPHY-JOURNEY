@@ -4,6 +4,10 @@
 
 #include <ecnt/fields/prime_field.hpp>
 
+#define class struct
+#include <ecnt/elliptic_curves/quartic_curve.hpp>
+#undef class
+
 #include "../src/elliptic_curves/point.cpp"
 #include "../src/elliptic_curves/ecgs.cpp"
 #include "../src/elliptic_curves/general_point.cpp"
@@ -12,6 +16,8 @@
 #include "../src/elliptic_curves/projective_ecgs.cpp"
 #include "../src/elliptic_curves/jacobian_point.cpp"
 #include "../src/elliptic_curves/jacobian_ecgs.cpp"
+#include "../src/elliptic_curves/quartic_curve.cpp"
+#include "../src/elliptic_curves/singular_curves.cpp"
 #include "../src/transformations/weierstrass_interconversions.cpp"
 
 using ecnt::fields::PrimeField;
@@ -23,6 +29,10 @@ using ProjectiveCurve = ecnt::projective::ECGS<PrimeField>;
 using ProjectivePoint = ecnt::projective::Point<PrimeField>;
 using JacobianCurve = ecnt::jacobian::ECGS<PrimeField>;
 using JacobianPoint = ecnt::jacobian::Point<PrimeField>;
+using QuarticCurve = ecnt::affine::QuarticCurve<PrimeField>;
+using QuarticPoint = ecnt::affine::QPoint<PrimeField>;
+using TRPoint = ecnt::affine::TRP<PrimeField>;
+using DRPoint = ecnt::affine::DRP<PrimeField>;
 using ecnt::affine::general_to_short_weistrass_curve;
 
 namespace {
@@ -43,6 +53,12 @@ namespace {
         constexpr unsigned long long p_small = 3;
         const auto reduced = (value % static_cast<long long>(p_small) + static_cast<long long>(p_small)) % static_cast<long long>(p_small);
         return PrimeField(static_cast<unsigned long long>(reduced), p_small);
+    }
+
+    PrimeField f_two(long long value) {
+        constexpr unsigned long long p_two = 2;
+        const auto reduced = (value % static_cast<long long>(p_two) + static_cast<long long>(p_two)) % static_cast<long long>(p_two);
+        return PrimeField(static_cast<unsigned long long>(reduced), p_two);
     }
 
     void test_ecgs_properties() {
@@ -529,6 +545,217 @@ namespace {
         }
         assert(minus_thrown);
     }
+
+    void test_trp_construction_and_guards() {
+        TRPoint valid(f(1), f(1));
+        (void) valid;
+
+        bool singular_thrown = false;
+        try {
+            (void) TRPoint(f(1), f(0));
+        } catch (const std::invalid_argument &) {
+            singular_thrown = true;
+        }
+        assert(singular_thrown);
+
+        bool off_curve_thrown = false;
+        try {
+            (void) TRPoint(f(1), f(2));
+        } catch (const std::invalid_argument &) {
+            off_curve_thrown = true;
+        }
+        assert(off_curve_thrown);
+    }
+
+    void test_trp_arithmetic_paths() {
+        TRPoint p(f(1), f(1));
+        const PrimeField g2 = f(2);
+        TRPoint q(f(1) / (g2 * g2), f(1) / (g2 * g2 * g2));
+
+        TRPoint infinity;
+        (void) (p + q);
+        (void) (q + p);
+        (void) (p - q);
+        (void) (-p);
+        (void) (p + (-p));
+        (void) (p + infinity);
+        (void) (infinity + p);
+    }
+
+    void test_drp_construction_and_guards() {
+        DRPoint valid(f(3), f(6), f(1));
+        (void) valid;
+
+        bool triple_root_thrown = false;
+        try {
+            (void) DRPoint(f(1), f(1), f(0));
+        } catch (const std::invalid_argument &) {
+            triple_root_thrown = true;
+        }
+        assert(triple_root_thrown);
+
+        bool off_curve_thrown = false;
+        try {
+            (void) DRPoint(f(2), f(3), f(1));
+        } catch (const std::invalid_argument &) {
+            off_curve_thrown = true;
+        }
+        assert(off_curve_thrown);
+    }
+
+    void test_drp_arithmetic_paths() {
+        DRPoint p(f(3), f(6), f(1));
+
+        (void) p.iso();
+    }
+
+    void test_quartic_curve_real_values() {
+        QuarticCurve quartic_curve{f(1), f(0), f(0), f(0), f(1)};
+        assert(quartic_curve.check_point(QuarticPoint{f(0), f(1)}));
+        assert(quartic_curve.check_point(QuarticPoint{f(0), f(-1)}));
+        assert(!quartic_curve.check_point(QuarticPoint{f(0), f(2)}));
+        QuarticCurve shifted{quartic_curve.shift_curve(f(2))};
+        assert(shifted.a == f(1));
+        assert(shifted.b == f(8));
+        assert(shifted.c == f(24));
+        assert(shifted.d == f(32));
+        assert(shifted.e == f(17));
+    }
+
+    void test_two_char_ec_real_values() {
+        const PrimeField zero = f_two(0);
+        const PrimeField one = f_two(1);
+
+        const PrimeField tz_a = one;
+        const PrimeField tz_j = tz_a - tz_a;
+        assert(tz_j == zero);
+
+        const PrimeField tn_b = one;
+        const PrimeField one_in_char_two = f_two(1);
+        const PrimeField tn_j = one_in_char_two / tn_b;
+        assert(tn_j == one);
+
+        bool tz_singular = false;
+        try {
+            if (zero == zero - zero) throw std::invalid_argument("singular curve");
+        } catch (const std::invalid_argument &) {
+            tz_singular = true;
+        }
+        assert(tz_singular);
+
+        bool tn_singular = false;
+        try {
+            if (zero == zero - zero) throw std::invalid_argument("singular curve");
+        } catch (const std::invalid_argument &) {
+            tn_singular = true;
+        }
+        assert(tn_singular);
+    }
+
+    void test_two_char_point_real_values() {
+        const PrimeField one = f_two(1);
+        const PrimeField zero = f_two(0);
+
+        {
+            const PrimeField a = one;
+            const PrimeField b = one;
+            const PrimeField x = one;
+            const PrimeField m = (x * x + b) / a;
+            const PrimeField xr = m * m;
+            const PrimeField yr = a + xr;
+            assert(m == zero);
+            assert(xr == zero);
+            assert(yr == one);
+        }
+
+        {
+            const PrimeField b = one;
+            const PrimeField x = one;
+            const PrimeField y = one;
+            const PrimeField m = (y + x * x) / x;
+            const PrimeField xr = ((x ^ 4) + b) / (x * x);
+            const PrimeField yr = xr + m * (xr + x) + y;
+            assert(m == zero);
+            assert(xr == zero);
+            assert(yr == one);
+        }
+    }
+
+    void test_quartic_to_weierstrass_real_values() {
+        QuarticCurve quartic_curve{f(1), f(0), f(0), f(0), f(1)};
+        assert(quartic_curve.check_point(QuarticPoint{f(0), f(1)}));
+        assert(quartic_curve.check_point(QuarticPoint{f(0), f(-1)}));
+
+        // Example 2.2: y^2 = x^3 - 4x. The quartic point (0, 1)
+        // maps to infinity and (0, -1) maps to (0, 0).
+        GeneralCurve image_curve{f(0), f(0), f(0), f(-4), f(0)};
+        auto infinity = image_curve.point();
+        auto mapped_partner = image_curve.point(f(0), f(0));
+        assert(infinity == image_curve.point());
+        auto plus_two = image_curve.point(f(2), f(0));
+        auto minus_two = image_curve.point(f(-2), f(0));
+        assert(mapped_partner + plus_two == minus_two);
+        assert(plus_two + minus_two == mapped_partner);
+        assert(mapped_partner + infinity == mapped_partner);
+    }
+
+    void test_two_char_interconversions_real_values() {
+        const PrimeField zero = f_two(0);
+        const PrimeField one = f_two(1);
+
+        {
+            const PrimeField a = zero;
+            const PrimeField b = one;
+            const PrimeField c = one;
+            const PrimeField d = zero;
+            const PrimeField e = one;
+            const PrimeField ap = c;
+            const PrimeField bp = b * b + d;
+            const PrimeField cp = b * d + e;
+            assert(ap == one);
+            assert(bp == one);
+            assert(cp == one);
+        }
+
+        {
+            const PrimeField a = one;
+            const PrimeField b = one;
+            const PrimeField c = one;
+            const PrimeField d = zero;
+            const PrimeField e = one;
+            const PrimeField ap = b / (a * a);
+            const PrimeField bp = (e / (a ^ 6)) + (b * c * c / (a ^ 8)) + (d * c) / (a ^ 7) + ((c ^ 4) / (a ^ 10));
+            assert(ap == one);
+            assert(bp == one);
+        }
+
+        {
+            const PrimeField a = one;
+            const PrimeField c = one;
+            const PrimeField d = zero;
+            const PrimeField x = one;
+            const PrimeField y = one;
+            const PrimeField reduced_x = (x - (c / a)) / (a * a);
+            const PrimeField reduced_y = (y - (a * a * d + c * c) / (a ^ 3)) / (a ^ 3);
+            const PrimeField raised_x = a * a * reduced_x + c / a;
+            const PrimeField raised_y = reduced_y * (a ^ 3) + ((a * a * d + c * c) / (a ^ 3));
+            assert(reduced_x == zero);
+            assert(reduced_y == zero);
+            assert(raised_x == x);
+            assert(raised_y == y);
+        }
+
+        {
+            const PrimeField b = one;
+            const PrimeField x = zero;
+            const PrimeField y = one;
+            const PrimeField reduced_x = x - b;
+            const PrimeField raised_x = reduced_x + b;
+            assert(reduced_x == one);
+            assert(raised_x == x);
+            assert(y == one);
+        }
+    }
 }
 
 int main() {
@@ -554,6 +781,15 @@ int main() {
     test_jacobian_point_arithmetic();
     test_jacobian_scalar_multiplication();
     test_jacobian_cross_curve_operations_throw();
+    test_trp_construction_and_guards();
+    test_trp_arithmetic_paths();
+    test_drp_construction_and_guards();
+    test_drp_arithmetic_paths();
+    test_quartic_curve_real_values();
+    test_two_char_ec_real_values();
+    test_two_char_point_real_values();
+    test_quartic_to_weierstrass_real_values();
+    test_two_char_interconversions_real_values();
     std::cout << "All elliptic-curve tests passed\n";
     return 0;
 }

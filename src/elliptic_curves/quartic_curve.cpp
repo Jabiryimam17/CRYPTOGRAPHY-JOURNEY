@@ -12,9 +12,9 @@ namespace ecnt::affine {
 
     template<typename F>
     bool QuarticCurve<F>::check_point(const QPoint<F>& P) const {
-        F u{P.x}, v{P.y};
-        return a*u*u*u*u + b*u*u*u*v + c*u*u*v*v + d*u*v*v*v + e*v*v*v*v == u*u*u + v*v*v;
-    };
+        const F& u=P.x; const F& v=P.y;
+        return v*v == a*u*u*u*u + b*u*u*u + c*u*u + d*u + e;
+    }
 
     template<typename F>
     QuarticCurve<F> QuarticCurve<F>::shift_curve(F p) {

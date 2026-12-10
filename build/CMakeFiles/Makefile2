@@ -100,12 +100,12 @@ tests/clean: tests/CMakeFiles/elliptic_curves_tests.dir/clean
 CMakeFiles/polynomials.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/polynomials.dir/build.make CMakeFiles/polynomials.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/polynomials.dir/build.make CMakeFiles/polynomials.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles --progress-num=3,4,5,6,7,8 "Built target polynomials"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles --progress-num=3,4,5,6,7,8,9 "Built target polynomials"
 .PHONY : CMakeFiles/polynomials.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/polynomials.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 6
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/polynomials.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 0
 .PHONY : CMakeFiles/polynomials.dir/rule
@@ -126,12 +126,12 @@ CMakeFiles/polynomials.dir/clean:
 tests/CMakeFiles/polynomials_tests.dir/all: CMakeFiles/polynomials.dir/all
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/polynomials_tests.dir/build.make tests/CMakeFiles/polynomials_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/polynomials_tests.dir/build.make tests/CMakeFiles/polynomials_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles --progress-num=9,10 "Built target polynomials_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles --progress-num=10,11 "Built target polynomials_tests"
 .PHONY : tests/CMakeFiles/polynomials_tests.dir/all
 
 # Build rule for subdir invocation for target.
 tests/CMakeFiles/polynomials_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 8
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/polynomials_tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 0
 .PHONY : tests/CMakeFiles/polynomials_tests.dir/rule
@@ -157,7 +157,7 @@ tests/CMakeFiles/elliptic_curves_tests.dir/all: CMakeFiles/polynomials.dir/all
 
 # Build rule for subdir invocation for target.
 tests/CMakeFiles/elliptic_curves_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 8
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/elliptic_curves_tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles 0
 .PHONY : tests/CMakeFiles/elliptic_curves_tests.dir/rule

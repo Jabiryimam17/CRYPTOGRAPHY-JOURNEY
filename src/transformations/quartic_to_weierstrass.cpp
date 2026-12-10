@@ -8,11 +8,11 @@
 namespace ecnt::affine {
     template<typename F>
     ECGG<F> quartic_to_weierstrass_curves(const QuarticCurve<F>& quartic_curve, const QPoint<F>& point) {
-        auto [p, q]{point};
+        F p=point.x, q=point.y;
         F _0{q-q};
         if (!quartic_curve.check_point(point)) throw std::invalid_argument("Point is not on the quartic curve");
         if (q==_0 && quartic_curve.d==q) throw std::invalid_argument("Singular Curve");
-        QuarticCurve QCP{quartic_curve.shift(p)};
+        QuarticCurve QCP{quartic_curve.shift_curve(p)};
         auto [a, b, c, d, e]{QCP};
         if (q==_0) {
             return ECGG<F>{

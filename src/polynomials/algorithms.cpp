@@ -1,12 +1,15 @@
 #include <cassert>
+#include <chrono>
 #include <cmath>
 #include <stdexcept>
 #include <cstdlib>
+#include <random>
 #include <type_traits>
 #include <ecnt/polynomials/algorithms.hpp>
 #include <ecnt/polynomials/polynomial.hpp>
 #include <ecnt/polynomials/polynomialmod.hpp>
 #include <ecnt/fields/prime_field.hpp>
+std::mt19937_64 rng(std::chrono::steady_clock::now().time_since_epoch().count());
 
 namespace ecnt::algorithms {
     template<typename I>
@@ -242,6 +245,68 @@ namespace ecnt::algorithms {
         if (num!=1) res.push_back(num);
         return res;
     }
+
+
+    ull random_ull(ull l, ull r) {
+        return std::uniform_int_distribution<unsigned long long>(l, r)(rng);
+    }
+
+    template<typename G>
+    ull find_order(const G& g, ull group_order) {
+        ull candidate{group_order};
+        for (ull p{2}; p*p < candidate; p++) {
+            bool in{true};
+            while (group_order%p==0) {
+                if (in&&g.pow(candidate/p)==G{1}) candidate/=p;
+                else in=false;
+                group_order/=p;
+            }
+        }
+        return candidate;
+    };
+
+    template<typename F>
+    bool quadratic_residue(const F& a) {
+        return a.pow(a.order_g()-1)/2==F{1};
+    }
+
+    template<typename F>
+    F tonelli_shanks(const F& a) {
+        if (a==F{0}) return F{0};
+        ull N{a.order_g()-1};
+        ull q{N}, m{0};
+        while (q%2==0) q/=2, m++;
+        if (m==0) return a.pow(N/2-1);
+
+        assert(quadratic_residue(a));
+
+        F z{a.rand()};
+        while (quadratic_residue(z)) z=a.rand();
+
+        F c{z.pow(q)};
+        F x{a.pow((q+1)/2)}, t{a.pow(q)};
+        while (t!=F{1}) {
+            ull ord{find_order(t, m)};
+            ull i{0};
+            while (ord>1) ord/=2, i++;
+            F b{c.pow(1ull<<(m-i-1))};
+            x=x*b;
+            t=t*b*b;
+            c=b*b;
+            m=i;
+        }
+
+        return x;
+    };
+    ull cornacchia(ull p, ull u) {
+        ull ra{p}, rb{u};
+        while (ra*ra>p) {
+            ull t{rb};
+            rb=ra%rb;
+            ra=t;
+        }
+        return rb;
+    };
 
     template ExtendedGcdResult<int> extended_gcd<int>(int a, int b);
     template int gcd<int>(int a, int b);

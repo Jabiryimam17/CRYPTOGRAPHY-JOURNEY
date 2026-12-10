@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/main.cpp" "CMakeFiles/polynomials.dir/main.cpp.o" "gcc" "CMakeFiles/polynomials.dir/main.cpp.o.d"
   "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/fields/prime_field.cpp" "CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o" "gcc" "CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o.d"
   "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/algorithms.cpp" "CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o" "gcc" "CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o.d"
   "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/polynomials/polynomial.cpp" "CMakeFiles/polynomials.dir/src/polynomials/polynomial.cpp.o" "gcc" "CMakeFiles/polynomials.dir/src/polynomials/polynomial.cpp.o.d"

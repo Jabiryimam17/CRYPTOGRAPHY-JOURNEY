@@ -1,0 +1,35 @@
+Start testing: Dec 09 20:17 EAT
+----------------------------------------------------------
+1/2 Testing: polynomials_tests
+1/2 Test: polynomials_tests
+Command: "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests/polynomials_tests"
+Directory: /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests
+"polynomials_tests" start time: Dec 09 20:17 EAT
+Output:
+----------------------------------------------------------
+All polynomial tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"polynomials_tests" end time: Dec 09 20:17 EAT
+"polynomials_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: elliptic_curves_tests
+2/2 Test: elliptic_curves_tests
+Command: "/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests/elliptic_curves_tests"
+Directory: /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/tests
+"elliptic_curves_tests" start time: Dec 09 20:17 EAT
+Output:
+----------------------------------------------------------
+All elliptic-curve tests passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"elliptic_curves_tests" end time: Dec 09 20:17 EAT
+"elliptic_curves_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 09 20:17 EAT

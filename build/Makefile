@@ -165,6 +165,30 @@ elliptic_curves_tests/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/elliptic_curves_tests.dir/build.make tests/CMakeFiles/elliptic_curves_tests.dir/build
 .PHONY : elliptic_curves_tests/fast
 
+main.o: main.cpp.o
+.PHONY : main.o
+
+# target to build an object file
+main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/polynomials.dir/build.make CMakeFiles/polynomials.dir/main.cpp.o
+.PHONY : main.cpp.o
+
+main.i: main.cpp.i
+.PHONY : main.i
+
+# target to preprocess a source file
+main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/polynomials.dir/build.make CMakeFiles/polynomials.dir/main.cpp.i
+.PHONY : main.cpp.i
+
+main.s: main.cpp.s
+.PHONY : main.s
+
+# target to generate assembly for a file
+main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/polynomials.dir/build.make CMakeFiles/polynomials.dir/main.cpp.s
+.PHONY : main.cpp.s
+
 src/fields/prime_field.o: src/fields/prime_field.cpp.o
 .PHONY : src/fields/prime_field.o
 
@@ -297,6 +321,9 @@ help:
 	@echo "... elliptic_curves_tests"
 	@echo "... polynomials"
 	@echo "... polynomials_tests"
+	@echo "... main.o"
+	@echo "... main.i"
+	@echo "... main.s"
 	@echo "... src/fields/prime_field.o"
 	@echo "... src/fields/prime_field.i"
 	@echo "... src/fields/prime_field.s"

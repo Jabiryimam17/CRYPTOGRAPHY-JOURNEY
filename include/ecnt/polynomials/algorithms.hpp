@@ -2,6 +2,7 @@
 #include <vector>
 template<typename I>
 using Matrix = std::vector<std::vector<I>>;
+using ull=unsigned long long;
 namespace ecnt::algorithms {
     template<typename I>
     struct ExtendedGcdResult {
@@ -47,7 +48,21 @@ namespace ecnt::algorithms {
     Matrix<I> add_mat(Matrix<I>& L, Matrix<I>& R);
 
     template<typename I>
-    Matrix<I> sub_mat(Matrix<I>& L, Matrix<I>& R);4
+    Matrix<I> sub_mat(Matrix<I>& L, Matrix<I>& R);
+
+    ull random_ull(ull l, ull r);
+
+    template<typename G>
+    ull find_order(const G& g, ull group_order);
+
+    template<typename F>
+    bool quadratic_residue(const F& a);
+
+    template<typename F>
+    F tonelli_shanks(const F& a); // tonelli shanks for fields
+
+
+    ull cornacchia(ull p, ull u);
 
 
 

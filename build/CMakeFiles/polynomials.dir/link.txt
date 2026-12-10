@@ -1,2 +1,2 @@
-/usr/bin/ar qc libpolynomials.a CMakeFiles/polynomials.dir/src/polynomials/polynomial.cpp.o CMakeFiles/polynomials.dir/src/polynomials/polynomialmod.cpp.o CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o CMakeFiles/polynomials.dir/tests/polynomials_tests.cpp.o CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o
+/usr/bin/ar qc libpolynomials.a CMakeFiles/polynomials.dir/src/polynomials/polynomial.cpp.o CMakeFiles/polynomials.dir/src/polynomials/polynomialmod.cpp.o CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o CMakeFiles/polynomials.dir/tests/polynomials_tests.cpp.o CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o CMakeFiles/polynomials.dir/main.cpp.o
 /usr/bin/ranlib libpolynomials.a

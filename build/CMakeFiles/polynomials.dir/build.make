@@ -139,13 +139,28 @@ CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/src/fields/prime_field.cpp -o CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.s
 
+CMakeFiles/polynomials.dir/main.cpp.o: CMakeFiles/polynomials.dir/flags.make
+CMakeFiles/polynomials.dir/main.cpp.o: /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/main.cpp
+CMakeFiles/polynomials.dir/main.cpp.o: CMakeFiles/polynomials.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/polynomials.dir/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/polynomials.dir/main.cpp.o -MF CMakeFiles/polynomials.dir/main.cpp.o.d -o CMakeFiles/polynomials.dir/main.cpp.o -c /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/main.cpp
+
+CMakeFiles/polynomials.dir/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/polynomials.dir/main.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/main.cpp > CMakeFiles/polynomials.dir/main.cpp.i
+
+CMakeFiles/polynomials.dir/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/polynomials.dir/main.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/main.cpp -o CMakeFiles/polynomials.dir/main.cpp.s
+
 # Object files for target polynomials
 polynomials_OBJECTS = \
 "CMakeFiles/polynomials.dir/src/polynomials/polynomial.cpp.o" \
 "CMakeFiles/polynomials.dir/src/polynomials/polynomialmod.cpp.o" \
 "CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o" \
 "CMakeFiles/polynomials.dir/tests/polynomials_tests.cpp.o" \
-"CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o"
+"CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o" \
+"CMakeFiles/polynomials.dir/main.cpp.o"
 
 # External object files for target polynomials
 polynomials_EXTERNAL_OBJECTS =
@@ -155,9 +170,10 @@ libpolynomials.a: CMakeFiles/polynomials.dir/src/polynomials/polynomialmod.cpp.o
 libpolynomials.a: CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o
 libpolynomials.a: CMakeFiles/polynomials.dir/tests/polynomials_tests.cpp.o
 libpolynomials.a: CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o
+libpolynomials.a: CMakeFiles/polynomials.dir/main.cpp.o
 libpolynomials.a: CMakeFiles/polynomials.dir/build.make
 libpolynomials.a: CMakeFiles/polynomials.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libpolynomials.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libpolynomials.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/polynomials.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/polynomials.dir/link.txt --verbose=$(VERBOSE)
 

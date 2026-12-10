@@ -29,6 +29,8 @@ namespace ecnt::affine {
 
         Point inverse() const;
 
+        std::pair<ull, ull> get_id() const;
+
         bool operator==(const Point& rhs) const;
     };
 }

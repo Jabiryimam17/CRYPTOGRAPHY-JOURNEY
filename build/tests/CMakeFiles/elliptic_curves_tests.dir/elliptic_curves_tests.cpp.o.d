@@ -156,6 +156,7 @@ tests/CMakeFiles/elliptic_curves_tests.dir/elliptic_curves_tests.cpp.o: \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/fields/prime_field.hpp \
+ /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/elliptic_curves/quartic_curve.hpp \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/../src/elliptic_curves/point.cpp \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/elliptic_curves/ecgs.hpp \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/elliptic_curves/point.hpp \
@@ -200,5 +201,8 @@ tests/CMakeFiles/elliptic_curves_tests.dir/elliptic_curves_tests.cpp.o: \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/elliptic_curves/jacobian_ecgs.hpp \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/elliptic_curves/jacobian_point.hpp \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/../src/elliptic_curves/jacobian_ecgs.cpp \
+ /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/../src/elliptic_curves/quartic_curve.cpp \
+ /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/../src/elliptic_curves/singular_curves.cpp \
+ /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/elliptic_curves/singular_curves.hpp \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/tests/../src/transformations/weierstrass_interconversions.cpp \
  /home/jabir/CLionProjects/CRYPTOGRAPHY-JOURNEY/include/ecnt/transformations/weierstrass_interconversions.hpp

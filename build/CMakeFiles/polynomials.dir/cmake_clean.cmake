@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/polynomials.dir/main.cpp.o"
+  "CMakeFiles/polynomials.dir/main.cpp.o.d"
   "CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o"
   "CMakeFiles/polynomials.dir/src/fields/prime_field.cpp.o.d"
   "CMakeFiles/polynomials.dir/src/polynomials/algorithms.cpp.o"

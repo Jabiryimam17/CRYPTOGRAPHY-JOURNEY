@@ -30,7 +30,7 @@ namespace ecnt::affine {
 
     template<typename F>
     Point<F> ECGS<F>::point(F x) const {
-        return point(x, std::sqrt(x * x * x + A * x + B));
+        return algorithms::tonelli_shanks<F>(x * x * x + A * x + B);
     }
 
     template<typename F>

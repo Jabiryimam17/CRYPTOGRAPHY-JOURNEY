@@ -72,4 +72,9 @@ namespace ecnt::affine {
     bool Point<F>::operator==(const Point& rhs) const {
         return x == rhs.x && y == rhs.y && E == rhs.E && infinity==rhs.infinity;
     }
+
+    template<typename F>
+    std::pair<ull, ull> Point<F>::get_id() const {
+        return {x.get_id(), y.get_id()};
+    }
 }

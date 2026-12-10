@@ -8,11 +8,11 @@ using Matrix = std::vector<std::vector<I>>;
 namespace ecnt {
     template<typename F>
 class PolynomialMod {
-    private:
-        Polynomial<F> value;
-        Polynomial<F> modulus;
+
 
     public:
+        Polynomial<F> value;
+        Polynomial<F> modulus;
         PolynomialMod(
             Polynomial<F> value,
             Polynomial<F> modulus
