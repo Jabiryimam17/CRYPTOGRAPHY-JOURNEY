@@ -30,7 +30,7 @@ namespace ecnt::affine {
 
     template<typename F>
     Point<F> ECGS<F>::point(F x) const {
-        return algorithms::tonelli_shanks<F>(x * x * x + A * x + B);
+        return algorithms::tonelli_shanks<F>(x * x * x + A * x + B, x.order_g()-1);
     }
 
     template<typename F>
@@ -60,4 +60,10 @@ namespace ecnt::affine {
     bool ECGS<F>::operator==(const ECGS& rhs) const {
         return A == rhs.A && B == rhs.B;
     }
+
+    template<typename F>
+    Polynomial<F> ECGS<F>::polyform() const {
+        return Polynomial<F>{A(1),A(0),A, B};
+    };
+
 }

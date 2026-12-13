@@ -31,5 +31,12 @@ namespace ecnt::affine {
     Point<F> double_point(ll n, Point<F>& P);
 
     template<typename F>
+    std::pair<Polynomial<F>, Polynomial<F>> double_formx(ll n, const ECGS<F>& E);
+
+
+    template<typename F>
     bool check_ntorsion(ll n, Point<F>& P);
+
+    template<typename F>
+    std::pair<Polynomial<F>, Polynomial<F>> double_formy(ll n, const ECGS<F>& E);
 }

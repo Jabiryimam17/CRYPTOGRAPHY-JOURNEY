@@ -235,10 +235,10 @@ namespace ecnt::algorithms {
         return RES;
     }
 
-    std::vector<unsigned long long> prime_divisors(unsigned long long num) {
-        unsigned long long m= std::sqrt(num)+1;
-        std::vector<unsigned long long> res;
-        for (unsigned long long p{2}; p <= m; p++) {
+    std::vector<ull> prime_divisors(ull num) {
+        ull m= std::sqrt(num)+1;
+        std::vector<ull> res;
+        for (ull p{2}; p <= m; p++) {
             if (num%p==0) res.push_back(p);
             while (num%p==0) num/=p;
         }
@@ -246,9 +246,11 @@ namespace ecnt::algorithms {
         return res;
     }
 
+    bool is_prime_small(long long n);
+
 
     ull random_ull(ull l, ull r) {
-        return std::uniform_int_distribution<unsigned long long>(l, r)(rng);
+        return std::uniform_int_distribution<ull>(l, r)(rng);
     }
 
     template<typename G>
@@ -271,9 +273,12 @@ namespace ecnt::algorithms {
     }
 
     template<typename F>
-    F tonelli_shanks(const F& a) {
+    bool quadratic_residue(const F& a, ull N) {
+        return a.pow(N-1)/2==F{1};
+    }
+    template<typename F>
+    F tonelli_shanks(const F& a, ull N) {
         if (a==F{0}) return F{0};
-        ull N{a.order_g()-1};
         ull q{N}, m{0};
         while (q%2==0) q/=2, m++;
         if (m==0) return a.pow(N/2-1);

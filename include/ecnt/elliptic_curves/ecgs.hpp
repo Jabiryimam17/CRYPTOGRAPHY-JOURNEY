@@ -1,7 +1,7 @@
 #pragma once
 
 #include <ecnt/elliptic_curves/point.hpp>
-
+#include <ecnt/polynomials/polynomial.hpp>
 namespace ecnt::affine {
     template<typename F>
     class ECGS {
@@ -23,6 +23,7 @@ namespace ecnt::affine {
 
         F determinant() const;
 
+        Polynomial<F> polyform() const;
         bool operator==(const ECGS& rhs) const;
     };
 }

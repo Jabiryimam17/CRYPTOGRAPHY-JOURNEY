@@ -92,13 +92,13 @@ namespace ecnt::affine {
         assert(p%2==1);
         assert(algorithms::quadratic_residue(k));
         if (p%4==3) return p+1;
-        F u{algorithms::tonelli_shanks(fields::PrimeField(p-1,p))};
+        ull u{algorithms::tonelli_shanks(p-1, p-1)};
         u=std::min(u, p-u);
-        F a{algorithms::cornacchia(p, k)};
-        F b{static_cast<ull>(sqrt(p-a*a))};
-        if (b%2) swap(a, b);
+        ull a{algorithms::cornacchia(p, k)};
+        ull b{static_cast<ull>(sqrt(p-a*a))};
+        if (b%2) std::swap(a, b);
         if ((a+b)%4!=3) a=p-a;
-        if (algorithms::quadratic_residue(algorithms::tonelli_shanks(k))) return p+1-2*a;
+        if (algorithms::quadratic_residue(algorithms::tonelli_shanks(k, p-1))) return p+1-2*a;
         return p+1+2*a;
     };
 

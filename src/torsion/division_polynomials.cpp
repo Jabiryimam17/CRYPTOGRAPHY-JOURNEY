@@ -109,8 +109,9 @@ namespace ecnt::affine {
         return {xr,yr,P->E};
     }
 
+
     template<typename F>
-    bool check_ntorision(ll n, Point<F>& P) {
+    bool check_ntorsion(ll n, Point<F>& P) {
         if (P.infinity) return true;
         if (n==0) return true;
         if (n==1) return P.infinity;
@@ -124,4 +125,18 @@ namespace ecnt::affine {
         F xdr{(n%2?_1:_2*y)*psin.evaluate(x)};
         return xdr==_0;
     }
+
+    template<typename F>
+    std::pair<Polynomial<F>, Polynomial<F>> double_formx(ll n, const ECGS<F>& E) {
+        auto D{PSI(n, E.polyform())}, N{PHI(n, E.polyform())};
+        return {N, D*D};
+    };
+
+    template<typename F>
+    std::pair<Polynomial<F>, Polynomial<F>> double_formy(ll n, const ECGS<F>& E) {
+        auto N{OMEGA(n, E.polyform())},D{PSI(n, E.polyform())};
+        return {N, D*D*D};
+    };
+
 }
+
