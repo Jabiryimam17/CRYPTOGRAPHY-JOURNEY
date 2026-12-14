@@ -18,33 +18,24 @@ namespace ecnt::affine {
     ll schoof_order_finder(const ECGS<F> &E);
 
     template<typename F>
-    ll find_class(const ECGS<F>& E, ll l, ll q, PolynomialMod<F>& XL, PolynomialMod<F>& YL,Polynomial<F>& psil);
+     ll find_class(const ECGS<F>& E, ll l, ll q);
 
 
     template<typename F>
-    bool check_equalf(const PolynomialMod<F> &left, ll j, ll q, const ECGS<F> &E);
+    ll handle_two(const ECGS<F>& E, ll q);
+
+
+
 
     template<typename F>
-    ll find_signf(const ECGS<F>& E, PolynomialMod<F>& YP, ll j);
+    ll find_classw(const ECGS<F>& E, ll l, ll q,PolynomialMod<F>& EX, PolynomialMod<F>& XQ, PolynomialMod<F>& EXN, Polynomial<F>& psil);
 
 
-    template<typename F>
-    PolynomialMod<F> calc_leftx(const ECGS<F> &E, ll l, ll q);
 
-    template<typename F>
-    PolynomialMod<F> calc_lefty(const ECGS<F> &E, PolynomialMod<F> &XP, ll q, ll l);
+    ll compose_class(const std::vector<ll> &classes, const std::vector<ll>& modules, ll q);
 
     template<typename F>
-    PolynomialMod<F> calc_righty(const ECGS<F>& E, ll j);
-
+    bool coprime(const PolynomialMod<F>& a, Polynomial<F>& psil);
     template<typename F>
-    ll find_classw(const ECGS<F>& E, ll l, ll q);
-
-    template<typename F>
-    bool check_exists(const ECGS<F>& E, ll w, ll l, ll q);
-
-    template<typename F>
-    ll find_signw(const ECGS<F>& E, ll w, ll l, ll q);
-
-    ll compose_class(std::vector<ll> &classes, std::vector<ll>& modules, ll q);
+    std::pair<PolynomialMod<F>, PolynomialMod<F>> point_k(const ECGS<F>& E, const PolynomialMod<F>& EX, const Polynomial<F>& psil, ll k);
 }

@@ -14,19 +14,14 @@ namespace ecnt::affine {
         std::vector<ll> values(primes.size());
         for (size_t i{0}; i < primes.size(); i++) {
             auto l{primes[i]};
-            auto psil{PSI(l, E.polyform())};
-            auto XP{calc_leftx(E, l, q)};
-            auto YP{calc_lefty(E, XP,q,l)};
-            values[i]=find_class(E, primes[i], q, XP, YP);
+            values[i]=find_class(E, primes[i], q);
         }
-        ll ord_es{compose_classes(primes, values)};
-        ll right{q+1+2*static_cast<ll>(pow(q, 0.5))};
-        return right/ord_es*ord_es;
+        return compose_class(values, primes, q);
     };
 
     std::vector<ll> schoof_primes(double lnM, long long p) {
         std::vector<ll> ps;
-        double s = 0.0;                              // running sum of ln(l)
+        double s{0.0};                              // running sum of ln(l)
         for (ll n{2}; s <= lnM + 1e-9; ++n) {      // small margin keeps ">" strict
             if (n == p || !algorithms::is_prime_small(n)) continue;
             ps.push_back(n);
@@ -37,125 +32,84 @@ namespace ecnt::affine {
 
 
 
+
+    // finds a mod l where there does not exist a point (x,y) such that (x^(q*q),y^(q*q))!=+-(q%l)(x,y)
     template<typename F>
-    PolynomialMod<F> calc_leftx(const ECGS<F>& E, ll l, ll q) {
-        ll ql{q%l};
-        Polynomial<F> psil(PSI(l, E.polyform()));
-        auto EX{PolynomialMod<F>(E.polyform(), psil)};
-        auto EXQS{EX.pow((q*q-1)/2)};
-        auto [phiql, psiqls]{double_formx(ql, E)};//phi_ql, psi_ql^2
-        auto [omgl, psiqlt]{double_formy(ql,E)}; // omega_l, psi_ql^3
-        auto NX{PolynomialMod<F>(phiql, psil)}, DX{PolynomialMod<F>(psiqls, psil)};
-        if (ql%2==0) DX=DX*EX*E.A(4);
-        auto NY{PolynomialMod<F>(omgl, psil)}, DY{PolynomialMod<F>(psiqlt, psil)};
-        auto XL{NX/DX},YXL{NY/DY};// xql, yql
-        auto X{PolynomialMod<F>({E.A(0),E.A(1)}, psil)};
-        auto XQS{X.pow(q*q)};
-
-        auto LF{EX*(EXQS-YXL).pow(2)};
-        auto M{LF/(XQS-XL).pow(2)};
-        return M-XL-XQS;
-    };
-    template<typename F>
-    PolynomialMod<F> calc_lefty(const ECGS<F>& E, PolynomialMod<F>& XP, ll q, ll l) {
-        ll ql{q%l};
-        auto EX{PolynomialMod<F>(E.polyform(), XP.modulus)};
-        auto EXN{EX.pow((q*q-1)/2)};
-        auto [omgl, psiqlt]{double_formy(ql,E)};
-        auto NY{PolynomialMod<F>(omgl, XP.modulus)}, DY{PolynomialMod<F>(psiqlt, XP.modulus)};
-        if (ql%2==0) DY=DY*(E.A(8))*(EX.pow(2));
-        auto YL{NY/DY};
-
-        auto [phiql, psiqls]{double_formx(ql, E)};//phi_ql, psi_ql^2
-        auto NX{PolynomialMod<F>(phiql, XP.modulus)}, DX{PolynomialMod<F>(psiqls, XP.modulus)};
-
-        auto XL{NX/DX};
-
-        auto X{PolynomialMod<F>({E.A(0),E.A(1)}, XP.modulus)};
-        auto XD{X.pow(q*q)-XL};
-
-        auto m{(EXN-YL)/XD};
-        return m*(XL-XP)-YL;
-
-    }
-
-    template<typename F>
-    PolynomialMod<F> calc_righty(const ECGS<F>& E, ll j) {
-        Polynomial<F> psil(PSI(j, E.polyform()));
-        auto EX{PolynomialMod<F>(E.polyform(), psil)};
-        auto [omgl, psiqlt]{double_formy(j,E)}; // omega_l, psi_ql^3
-        auto NY{PolynomialMod<F>(omgl, psil)};
-        auto DY{PolynomialMod<F>(psiqlt, psil)};
-        if (j%2==0) DY=DY*(E.A(8))*(E.pow(2));
-        return NY/DY;
-    }
-    template<typename F>
-    bool check_equalf(const PolynomialMod<F>& left, ll j, ll q, const ECGS<F>& E) {
-        Polynomial<F> psil(left.modulus);
-        auto [phij, psijs]{double_formx(j, E, q)};
-        auto NX{PolynomialMod<F>(phij, psil)}, DX{PolynomialMod<F>(psijs, psil)};
-        return (NX/DX).pow(q)==left;
-    }
-
-    template<typename F>
-    ll find_signf(const ECGS<F>& E, PolynomialMod<F>& YP, ll j) {
-        return YP==calc_righty(E, j)?1:-1;
-    }
-
-    template<typename F>
-    ll find_classw(const ECGS<F>& E, ll l, ll q) {
+    ll find_classw(const ECGS<F>& E, ll l, ll q,PolynomialMod<F>& EX, PolynomialMod<F>& XQ, PolynomialMod<F>& EQ, Polynomial<F>& psil) {
         if (!algorithms::quadratic_residue(q%l, l)) return 0;
         ll w{algorithms::tonelli_shanks(q%l, l)};
-        if (!check_exists(E, w, l, q)) return 0;
-        return find_signw(E, w, l, q)*w%l;
-    };
-
-    template<typename F>
-   bool check_exists(const ECGS<F>& E,ll w, ll l, ll q) {
-        ll ql{q%l};
-        Polynomial<F> psil(PSI(l, E.polyform()));
-        auto EX{PolynomialMod<F>(E.polyform(), psil)};
-
-        auto [phiw, psiws]{double_formx(w, E)};//phi_ql, psi_ql^2
-        auto NX{PolynomialMod<F>(phiw, psil)}, DX{PolynomialMod<F>(psiws, psil)};
-        if (ql%2==0) DX=DX*EX*E.A(4);
-        auto XW{NX/DX};
-
-        auto X{PolynomialMod<F>({E.A(0),E.A(1)}, psil)};
-        auto XQ{X.pow(q*q)};
-
-        return algorithms::gcd(XQ-XW, psil)==E.A(1);
-   }
-
-    template<typename F>
-    ll find_signw(const ECGS<F>& E, ll w, ll l, ll q) {
-        ll ql{q%l};
-        Polynomial<F> psil(PSI(l, E.polyform()));
-
-        auto EX{PolynomialMod<F>(E.polyform(), psil)};
-        auto EXN{EX.pow((q*q-1)/2)};
-
-        auto [omgw, psiwt]{double_formy(w,E)};
-        auto NY{PolynomialMod<F>(omgw, psil)}, DY{PolynomialMod<F>(psiwt, psil)};
-        if (ql%2==0) DY=DY*(E.A(8))*(EX.pow(2));
-        auto YW{NY/DY};
-
-        return algorithms::gcd(EXN-YW, psil)==E.A(1)?-1:1;
+       auto [XW,YW]{point_k(E, EX, psil, w)};
+        if (coprime(XQ-XW, psil)) return 0;
+        return 2*(coprime(EQ-YW, psil)?l-w:w)%l;
     };
 
 
 
+
+
+
+
     template<typename F>
-    ll find_class(const ECGS<F>& E, ll l, ll q, PolynomialMod<F>& XL, PolynomialMod<F>& YL,Polynomial<F>& psil) {
-        for (ll j{1}; j < l/2; j++) {
-            if (check_equalf(XL, j, q, E)) return find_signf(E, YL,j)*j%l;
+    ll find_class(const ECGS<F>& E, ll l, ll q) {
+        if (l==2) return handle_two(E,q);
+        Polynomial<F> psil{PSI(l, E.polyform())};
+        PolynomialMod<F> EX{E.polyform(), psil};
+        PolynomialMod<F> X{{E.A(0), E.A(1)}, psil};
+
+
+        PolynomialMod<F> XQ{X.pow(q)};
+        PolynomialMod<F> XQS{XQ.pow(q)};
+        PolynomialMod<F> EN{EX.pow((q-1)/2)};
+        PolynomialMod<F> EXN{EN.pow(q+1)};
+
+        auto [XK, YK]{point_k(E, EX, psil, q%l)};
+
+        auto D{XQS-XK};
+        if (coprime(D, psil)) {
+            auto mu{(EXN-YK)/D};
+            auto XP{EX*mu*mu-XK-XQS};
+            auto YP{mu*(XK-XP)-YK};
+            for (ll j{1}; j <= l/2; j++) {
+                auto [XJ, YJ]{point_k(E, EX, psil, j)};
+                if (XJ.pow(q)==XP) return (YP==YJ.pow(q)*EN)?j:l-j;
+            }
         }
-        return find_classw(E,l,q);
+
+        return find_classw(E,l,q, EX, XQ, EN, psil);
     }
 
-    ll compose_class(std::vector<ll> &classes, std::vector<ll>& modules, ll q) {
-        return algorithms::CRT(classes, modules);
+    template<typename F>
+    ll handle_two(const ECGS<F>& E, ll q) {
+        PolynomialMod<F> X{{E.A(0), E.A(1)}, E.polyform()};
+        PolynomialMod<F> XQ{X.pow(q)};
+        return algorithms::gcd((XQ-X).value, E.polyform()).degree()==0?1:0;
     };
+
+    ll compose_class(const std::vector<ll> &classes, const std::vector<ll>& modules, ll q) {
+        ll M{1};
+        for (auto& p:modules) M*=p;
+        ll t{algorithms::CRT(classes, modules)};
+        return q+1-t+(2*t>M?M:0);
+    };
+
+    template<typename F>
+    std::pair<PolynomialMod<F>, PolynomialMod<F>> point_k(const ECGS<F>& E, const PolynomialMod<F>& EX, const Polynomial<F>& psil, ll k) {
+       auto [phik, psikd]{double_formx(k,E)};
+        auto [omk, psit]{double_formy(k,E)};
+        PolynomialMod<F> NX(phik, psil), DX(psikd, psil);
+        PolynomialMod<F> NY(omk, psil), DY(psit, psil);
+        if (k%2==0) {
+            DX=DX*EX*E.A(4);
+            DY=DY*EX*EX*E.A(8);
+        }
+        return {NX/DX, NY/DY};
+    };
+
+    template<typename F>
+    bool coprime(const PolynomialMod<F>& a, Polynomial<F>& psil) {
+        return algorithms::gcd(a.value, psil).degree()==0;
+    };
+
 
 
 
