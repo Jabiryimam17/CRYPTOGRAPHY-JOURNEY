@@ -27,9 +27,11 @@ namespace ecnt::affine {
             return P * s;
         };
 
+        std::pair<F,F> get_coordinates() const;
         Point inverse() const;
 
         std::pair<ull, ull> get_id() const;
+
 
         bool operator==(const Point& rhs) const;
     };

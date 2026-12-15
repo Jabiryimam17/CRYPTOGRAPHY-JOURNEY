@@ -53,6 +53,12 @@ namespace ecnt::affine {
     }
 
     template<typename F>
+    std::pair<F,F> Point<F>::get_coordinates() const {
+        return {x,y};
+    };
+
+
+    template<typename F>
     Point<F> Point<F>::operator*(long long e) const {
         Point<F> R {E};
         Point<F> B{*this};

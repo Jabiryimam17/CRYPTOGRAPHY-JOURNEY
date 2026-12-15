@@ -15,13 +15,17 @@ namespace ecnt::affine {
         Point<F> point() const;
 
 
-        Point<F> point(F x) const;
+        std::pair<bool, Point<F>> point(F x) const;
+
+        Point<F> randp() const;
 
         F j_invariant() const;
 
         bool isomorphic(const ECGS& rhs) const;
 
         F determinant() const;
+
+
 
         Polynomial<F> polyform() const;
         bool operator==(const ECGS& rhs) const;

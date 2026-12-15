@@ -29,8 +29,20 @@ namespace ecnt::affine {
 
 
     template<typename F>
-    Point<F> ECGS<F>::point(F x) const {
-        return algorithms::tonelli_shanks<F>(x * x * x + A * x + B, x.order_g()-1);
+    std::pair<bool,Point<F>> ECGS<F>::point(F x) const {
+        F ys{(*this).polyform().evaluate(x)};
+        if (algorithms::quadratic_residue(ys)) return {true,{x,algorithms::tonelli_shanks<F>(ys, x.order_g()-1),const_cast<ECGS<F>*>(this)}};
+        return {false,Point<F>(const_cast<ECGS<F>*>(this))};
+
+    }
+
+    template<typename F>
+    Point<F> ECGS<F>::randp() const {
+        while (true) {
+            F x{A.rand()};
+            auto [sucess, P]{point(x)};
+            if (sucess) return P;
+        }
     }
 
     template<typename F>
