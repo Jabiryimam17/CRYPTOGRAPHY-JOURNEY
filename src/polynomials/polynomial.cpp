@@ -134,11 +134,16 @@ namespace ecnt {
     template<typename F>
     Polynomial<F> Polynomial<F>::dx() const {
         size_t n{degree()};
+        if (n == 0) {
+            return Polynomial<F>(coefficients[0] - coefficients[0]);
+        }
 
-        Polynomial<F> Q(n-1);
-        for (size_t i{1}; i <= n; i++) Q[i - 1] = coefficients[i] * F(i);
+        Polynomial<F> Q(n - 1);
+        for (size_t i{1}; i <= n; i++) {
+            Q[i - 1] = coefficients[i] * algorithms::lift_scalar(static_cast<long long>(i), coefficients[i]);
+        }
         return Q;
-    };
+    }
 
     template<typename F>
     F Polynomial<F>::operator[](size_t i) const {

@@ -12,11 +12,33 @@
 std::mt19937_64 rng(std::chrono::steady_clock::now().time_since_epoch().count());
 
 namespace ecnt::algorithms {
+    namespace detail {
+        template<typename T>
+        struct RingTraits {
+            static T zero(const T &ref) { return ref - ref; }
+            static T one(const T &ref) { return lift_scalar(1, ref); }
+        };
+
+        template<typename F>
+        struct RingTraits<ecnt::Polynomial<F>> {
+            static ecnt::Polynomial<F> zero(const ecnt::Polynomial<F> &ref) {
+                const F c = ref.coefficients.empty() ? F{0} : ref.coefficients[0];
+                return ecnt::Polynomial<F>(c - c);
+            }
+            static ecnt::Polynomial<F> one(const ecnt::Polynomial<F> &ref) {
+                const F c = ref.coefficients.empty() ? F{0} : ref.coefficients[0];
+                return ecnt::Polynomial<F>(lift_scalar(1, c));
+            }
+        };
+    }
+
     template<typename I>
     ExtendedGcdResult<I> extended_gcd(I a, I b) {
-        I up{I{0}}, upp{I{1}};
-        I vp{I{1}}, vpp{I{0}};
-        while (b != I{0}) {
+        const I zero{detail::RingTraits<I>::zero(a)};
+        const I one{detail::RingTraits<I>::one(a)};
+        I up{zero}, upp{one};
+        I vp{one}, vpp{zero};
+        while (b != zero) {
             I q{a / b}, r{a % b};
             I un{upp - q * up}, vn{vpp - q * vp};
             a = b;
@@ -45,7 +67,7 @@ namespace ecnt::algorithms {
             e = -e;
         }
 
-        G r{1};
+        G r{detail::RingTraits<G>::one(b)};
 
         while (e) {
             if (e & 1) r = r * b;
@@ -330,6 +352,7 @@ namespace ecnt::algorithms {
     template ecnt::Polynomial<ecnt::fields::PrimeField>
     power<ecnt::Polynomial<ecnt::fields::PrimeField>>(ecnt::Polynomial<ecnt::fields::PrimeField> b, long long e);
 
+    template int lift_scalar<int>(long long n, const int &reference);
     template ecnt::fields::PrimeField
     lift_scalar<ecnt::fields::PrimeField>(long long n, const ecnt::fields::PrimeField &reference);
 }

@@ -11,7 +11,7 @@ namespace ecnt::affine {
     ECGG<F> quartic_to_weierstrass_curves(const QuarticCurve<F>& quartic_curve, const QPoint<F>& point);
 
     template<typename F>
-    GPoint<F> quartic_to_weierstrass_points(const QuarticCurve<F>& quartic_curve, const QPoint<F>& point, const QPoint<F> & rpoint);
+    GPoint<F> quartic_to_weierstrass_points(const QuarticCurve<F>& quartic_curve, const ECGG<F>& E, const QPoint<F>& point, const QPoint<F>& rpoint);
 
 
 }
