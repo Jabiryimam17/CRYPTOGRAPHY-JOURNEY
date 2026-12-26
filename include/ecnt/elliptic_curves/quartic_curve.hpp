@@ -19,6 +19,6 @@ namespace ecnt::affine {
 
         bool check_point(const QPoint<F>& P) const;
 
-        QuarticCurve shift_curve(F p);
+        QuarticCurve shift_curve(F p) const;
     };
 }

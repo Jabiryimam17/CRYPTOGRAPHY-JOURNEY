@@ -37,7 +37,7 @@ namespace ecnt::affine {
         F b4{_2*d+a*c};
         F b6 {c*c+_4*e};
         F b8{a*a*e+_4*b*e-a*c*d+b*c*c-d*d};
-        F delta{(-b2*b2*b8+_8*b4*b4*b4-_27*b6*b6+_9*b2*b4*b6)};
+        F delta{(-b2*b2*b8-_8*b4*b4*b4-_27*b6*b6+_9*b2*b4*b6)};
         return delta;
     }
 
@@ -53,6 +53,11 @@ namespace ecnt::affine {
         F b4{_2*d+a*c};
         F c4{b2*b2-_24*b4};
         return (c4^3)/determinant();
+    }
+
+    template<typename F>
+    std::tuple<F, F, F, F, F> ECGG<F>::coefficients() const {
+        return {a, b, c, d, e};
     }
 
     template<typename F>

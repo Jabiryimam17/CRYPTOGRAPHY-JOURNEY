@@ -1,3 +1,3 @@
-polynomials_tests 1 0.0130304
-elliptic_curves_tests 1 0.0157741
+polynomials_tests 2 0.0181328
+elliptic_curves_tests 2 0.0144975
 ---

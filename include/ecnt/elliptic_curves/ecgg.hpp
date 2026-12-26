@@ -1,5 +1,6 @@
 #pragma once
 
+#include <tuple>
 #include <ecnt/elliptic_curves/general_point.hpp>
 namespace ecnt::affine {
     template<typename F>
@@ -34,6 +35,8 @@ namespace ecnt::affine {
         // GPoint<F> point(F x) const;
 
         F j_invariant() const;
+
+        std::tuple<F, F, F, F, F> coefficients() const;
 
         bool isomorphic(const ECGG& rhs) const;
 

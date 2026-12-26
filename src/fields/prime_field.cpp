@@ -38,7 +38,7 @@ namespace ecnt::fields {
         return *this*rhs.inverse();
     }
 
-    PrimeField PrimeField::operator^( long long e) const {
+    PrimeField PrimeField::pow(long long e) const {
         PrimeField b{(*this)};
         PrimeField R{1, p};
         if (e<0) b=b.inverse(), e*=-1;
@@ -50,14 +50,22 @@ namespace ecnt::fields {
         return R;
     }
 
+    PrimeField PrimeField::operator^(long long e) const {
+        return pow(e);
+    }
+
     PrimeField PrimeField::inverse() const {
         if (*this == PrimeField{0, p}) throw std::domain_error("Zero Division");
-        return (*this) ^ static_cast<long long>(p - 2);
+        return pow(static_cast<long long>(p - 2));
     }
 
 
 
     bool PrimeField::operator==(const PrimeField &rhs) const {
         return p==rhs.p && num==rhs.num;
+    }
+
+    ull PrimeField::value() const {
+        return num;
     }
 }

@@ -35,10 +35,7 @@ namespace ecnt {
 
         Polynomial operator^(long long e) const;
 
-
-
-
-
+        Polynomial dx() const;
 
         F operator[](size_t i) const;
 

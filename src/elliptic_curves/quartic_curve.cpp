@@ -17,7 +17,7 @@ namespace ecnt::affine {
     }
 
     template<typename F>
-    QuarticCurve<F> QuarticCurve<F>::shift_curve(F p) {
+    QuarticCurve<F> QuarticCurve<F>::shift_curve(F p) const {
         F _0{a-a};
         F _2{algorithms::lift_scalar(2, _0)};
         F _4{algorithms::lift_scalar(4, _0)};

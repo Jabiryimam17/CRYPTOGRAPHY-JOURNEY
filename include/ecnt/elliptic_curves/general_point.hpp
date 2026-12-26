@@ -6,10 +6,10 @@ namespace ecnt::affine {
     // short Weierstrass equation
     template<typename F>
     class GPoint {
+    public:
         F x, y;
         ECGG<F>* E;
-        bool infinity{false};
-    public:
+        bool inf{false};
         GPoint(F x, F y, ECGG<F>* E);
 
         GPoint(ECGG<F>* E);
@@ -29,5 +29,11 @@ namespace ecnt::affine {
         GPoint inverse() const;
 
         bool operator==(const GPoint& rhs) const;
+
+        bool is_infinity() const;
+
+        const F& x_coordinate() const;
+
+        const F& y_coordinate() const;
     };
 }

@@ -33,7 +33,7 @@ namespace ecnt::algorithms {
 
     std::vector<ull> prime_divisors(ull num);
 
-    bool is_prime_small(long long n) {
+    inline bool is_prime_small(long long n) {
         if (n < 2) return false;
         for (long long d{2}; d * d <= n; ++d) if (n % d == 0) return false;
         return true;

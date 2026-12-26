@@ -132,6 +132,15 @@ namespace ecnt {
     }
 
     template<typename F>
+    Polynomial<F> Polynomial<F>::dx() const {
+        size_t n{degree()};
+
+        Polynomial<F> Q(n-1);
+        for (size_t i{1}; i <= n; i++) Q[i - 1] = coefficients[i] * F(i);
+        return Q;
+    };
+
+    template<typename F>
     F Polynomial<F>::operator[](size_t i) const {
         size_t n{degree()};
         return i <= n ? coefficients[i] : F{0};

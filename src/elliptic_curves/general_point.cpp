@@ -10,13 +10,13 @@ namespace ecnt::affine {
     GPoint<F>::GPoint(F x, F y, ECGG<F>* E):x(x), y(y), E(E){}
 
     template<typename F>
-    GPoint<F>::GPoint(ECGG<F>* E):infinity(true),x(0), y(0), E(E){}
+    GPoint<F>::GPoint(ECGG<F>* E):inf(true),x(0), y(0), E(E){}
 
     template<typename F>
     GPoint<F> GPoint<F>::operator+(const GPoint& rhs) const {
         if (rhs.E != E) throw std::invalid_argument("Points are not on the same curve");
-        if (rhs.infinity) return *this;
-        if (infinity) return rhs;
+        if (rhs.inf) return *this;
+        if (inf) return rhs;
         if (x != rhs.x) {
             F m{(rhs.y-y)/(rhs.x-x)};
             F v{(y*rhs.x - rhs.y*x)/(rhs.x-x)};
@@ -43,7 +43,7 @@ namespace ecnt::affine {
 
     template<typename F>
     GPoint<F> GPoint<F>::operator-() const {
-        if (infinity) return *this;
+        if (inf) return *this;
         return GPoint<F>(x, -y-E->a*x-E->c, E);
     }
 
@@ -70,6 +70,21 @@ namespace ecnt::affine {
 
     template<typename F>
     bool GPoint<F>::operator==(const GPoint& rhs) const {
-        return x == rhs.x && y == rhs.y && E == rhs.E && infinity==rhs.infinity;
+        return x == rhs.x && y == rhs.y && E == rhs.E && inf==rhs.inf;
+    }
+
+    template<typename F>
+    bool GPoint<F>::is_infinity() const {
+        return inf;
+    }
+
+    template<typename F>
+    const F& GPoint<F>::x_coordinate() const {
+        return x;
+    }
+
+    template<typename F>
+    const F& GPoint<F>::y_coordinate() const {
+        return y;
     }
 }

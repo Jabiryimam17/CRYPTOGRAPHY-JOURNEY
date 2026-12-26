@@ -26,7 +26,7 @@ namespace ecnt::affine {
     Point<F> general_to_short_weistrass_point(const ECGG<F>& EG, const GPoint<F>& point) {
         if (EG.a.characterstic<=3) throw std::invalid_argument("Characteristic must be greater than 3");
         ECGS<F> ES{general_to_short_weistrass_curve(EG)};
-        if (point.infinity) return {ES};
+        if (point.inf) return {ES};
 
         auto [x, y]{point};
         F _0{EG.a-EG.a};

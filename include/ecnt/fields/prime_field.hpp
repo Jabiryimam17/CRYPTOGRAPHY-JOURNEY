@@ -28,12 +28,16 @@ namespace ecnt::fields {
 
         PrimeField operator/(const PrimeField &rhs) const;
 
-        PrimeField operator^( long long e) const;
+        PrimeField pow(long long e) const;
+
+        PrimeField operator^(long long e) const;
 
 
         bool operator==(const PrimeField &rhs) const;
 
         PrimeField inverse() const;
+
+        ull value() const;
 
     };
 }
