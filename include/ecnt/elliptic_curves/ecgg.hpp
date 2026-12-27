@@ -20,11 +20,15 @@ namespace ecnt::affine {
 
     template<typename F>
     class ECGG {
+    protected:
         F a,b,c,d,e;
+    private:
         friend class GPoint<F>;
         friend ECGS<F> general_to_short_weistrass_curve<F>(const ECGG<F>& EG);
     public:
         ECGG(F a, F b, F c, F d, F e);
+
+        virtual ~ECGG() = default;
 
         GPoint<F> point(F x, F y) const;
 
@@ -34,7 +38,7 @@ namespace ecnt::affine {
 
         // GPoint<F> point(F x) const;
 
-        F j_invariant() const;
+        virtual F j_invariant() const;
 
         std::tuple<F, F, F, F, F> coefficients() const;
 
