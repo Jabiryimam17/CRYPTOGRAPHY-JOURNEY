@@ -14,6 +14,10 @@ add_executable(two_char_tests
         two_char_tests.cpp
 )
 
+add_executable(singular_curves_tests
+        singular_curves_tests.cpp
+)
+
 target_include_directories(polynomials_tests
         PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/../include
@@ -39,7 +43,13 @@ target_include_directories(two_char_tests
         ${CMAKE_CURRENT_SOURCE_DIR}/../include
 )
 
+target_include_directories(singular_curves_tests
+        PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+
 add_test(NAME polynomials_tests COMMAND polynomials_tests)
 add_test(NAME elliptic_curves_tests COMMAND elliptic_curves_tests)
 add_test(NAME quartic_to_weierstrass_tests COMMAND quartic_to_weierstrass_tests)
 add_test(NAME two_char_tests COMMAND two_char_tests)
+add_test(NAME singular_curves_tests COMMAND singular_curves_tests)

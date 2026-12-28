@@ -17,12 +17,14 @@ namespace ecnt::affine {
 
     template<typename F>
     TRP<F> TRP<F>::operator+(const TRP& rhs) const {
-        F l{infinity?(x-x):x/y};
-        F r{rhs.infinity?(x-x):rhs.x/rhs.y};
+        if (infinity) return rhs;
+        if (rhs.infinity) return *this;
+        F l{x/y};
+        F r{rhs.x/rhs.y};
         F res{l+r};
         if (res==x-x) return {};
         F rres{res.inverse()};
-        return {(rres*rres), {rres*rres*rres}};
+        return {rres*rres, rres*rres*rres};
     }
 
     template<typename F>
@@ -38,10 +40,10 @@ namespace ecnt::affine {
     }
 
     template<typename F>
-    TRP<F> TRP<F>::operator*( long long s) {
+    TRP<F> TRP<F>::operator*(long long s) const {
         if (infinity) return {};
         F g{x/y};
-        F r{s*g};
+        F r{algorithms::lift_scalar(s, g)*g};
         if (r==r-r) return {};
         F rr{r.inverse()};
         return {rr*rr, rr*rr*rr};
@@ -50,13 +52,14 @@ namespace ecnt::affine {
 
     template<typename F>
     DRP<F>::DRP(F x, F y, F ra):x(x), y(y), ra(ra) {
-        if (ra==ra-ra) throw std::invalid_argument("triple root");
+        if (ra+ra==ra-ra) throw std::invalid_argument("need r != 0 and characteristic != 2");
+        if (x==x-x && y==y-y) throw std::invalid_argument("singular point");
         if (y*y!=x*x*(x+ra*ra)) throw std::invalid_argument("point not on the curve");
     }
 
     template<typename F>
     DRP<F>::DRP(F ra):infinity(true),x(ra-ra), y(ra-ra),ra(ra) {
-        if (ra==ra-ra) throw std::invalid_argument("triple root");
+        if (ra+ra==ra-ra) throw std::invalid_argument("need r != 0 and characteristic != 2");
     }
 
     template<typename F>
@@ -89,10 +92,10 @@ namespace ecnt::affine {
     DRP<F> DRP<F>::inverse_iso(F g) const {
         F _0{ra-ra};
         F _1{algorithms::lift_scalar(1,_0)};
-        if (g==_1) return {};
+        if (g==_1) return DRP{ra};
         F _4{algorithms::lift_scalar(4, _0)};
-        F rx{(_4*ra*ra*g)/((g-1)^2)};
-        F ry{(_4*(ra^3)*g*(g+1))/((g-1)^3)};
+        F rx{(_4*ra*ra*g)/((g-_1)^2)};
+        F ry{(_4*(ra^3)*g*(g+_1))/((g-_1)^3)};
         return {rx, ry, ra};
     }
 

@@ -17,7 +17,11 @@ namespace ecnt::affine{
 
         TRP operator-() const ;
 
-        TRP operator*(long long s);
+        TRP operator*(long long s) const;
+
+        bool operator==(const TRP& rhs) const {
+            return infinity == rhs.infinity && (infinity || (x == rhs.x && y == rhs.y));
+        }
 
         friend TRP operator*(long long s, const TRP& P) {
             return P*s;
@@ -41,6 +45,10 @@ namespace ecnt::affine{
         DRP operator-() const ;
 
         DRP operator*(long long s) const;
+
+        bool operator==(const DRP& rhs) const {
+            return ra == rhs.ra && infinity == rhs.infinity && (infinity || (x == rhs.x && y == rhs.y));
+        }
 
         F iso() const;
 
