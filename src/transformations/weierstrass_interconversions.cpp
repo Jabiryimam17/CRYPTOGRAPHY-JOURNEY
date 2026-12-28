@@ -23,19 +23,14 @@ namespace ecnt::affine {
     };
 
     template<typename F>
-    Point<F> general_to_short_weistrass_point(const ECGG<F>& EG, const GPoint<F>& point) {
-        if (EG.a.characterstic<=3) throw std::invalid_argument("Characteristic must be greater than 3");
-        ECGS<F> ES{general_to_short_weistrass_curve(EG)};
-        if (point.inf) return {ES};
-
-        auto [x, y]{point};
-        F _0{EG.a-EG.a};
-        F _2{algorithms::lift_scalar(2, _0)};
-        F _4{algorithms::lift_scalar(4, _0)};
-        F _3{algorithms::lift_scalar(3, _0)};
-        F ap{EG.b+EG.a*EG.a/_4};
-        F yp{y+EG.a*x/_2+EG.c/_2}, xp{x+ap/_3};
-        return {xp, yp, ES};
-    };
+    Point<F> general_to_short_weistrass_point(const ECGG<F>& EG, const ECGS<F>& ES, const GPoint<F>& point) {
+        if (point.inf) return ES.point();
+        auto [a, b, c, d, e] = EG.coefficients();
+        (void) d;
+        (void) e;
+        const F _2{algorithms::lift_scalar(2, a)}, _3{algorithms::lift_scalar(3, a)}, _4{algorithms::lift_scalar(4, a)};
+        const F ap{b + a * a / _4};
+        return ES.point(point.x + ap / _3, point.y + (a * point.x + c) / _2);
+    }
 
 }

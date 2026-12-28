@@ -11,6 +11,6 @@ namespace ecnt::affine {
     ECGS<F> general_to_short_weistrass_curve(const ECGG<F>& EG);
 
     template<typename F>
-    Point<F> general_to_short_weistrass_point(const ECGG<F>& EG, const GPoint<F>& point);
+    Point<F> general_to_short_weistrass_point(const ECGG<F>& EG, const ECGS<F>& ES, const GPoint<F>& point);
 
 }

@@ -13,6 +13,7 @@ namespace ecnt::jacobian {
 
     template<typename F>
     Point<F> ECGS<F>::point(F x, F y, F z) const {
+        if (x == A - A && y == A - A && z == A - A) throw std::invalid_argument("Invalid Point");
         if (y*y != x*x*x + A*x*(z^4)+B*(z^6)) throw std::invalid_argument("Invalid Point");
         return Point<F>(x, y, z, const_cast<ECGS<F>*>(this));
     }

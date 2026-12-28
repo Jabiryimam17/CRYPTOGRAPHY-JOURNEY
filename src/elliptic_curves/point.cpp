@@ -76,7 +76,7 @@ namespace ecnt::affine {
 
     template<typename F>
     bool Point<F>::operator==(const Point& rhs) const {
-        return x == rhs.x && y == rhs.y && E == rhs.E && infinity==rhs.infinity;
+        return E == rhs.E && infinity == rhs.infinity && (infinity || (x == rhs.x && y == rhs.y));
     }
 
     template<typename F>

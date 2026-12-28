@@ -70,7 +70,7 @@ namespace ecnt::affine {
 
     template<typename F>
     bool GPoint<F>::operator==(const GPoint& rhs) const {
-        return x == rhs.x && y == rhs.y && E == rhs.E && inf==rhs.inf;
+        return E == rhs.E && inf == rhs.inf && (inf || (x == rhs.x && y == rhs.y));
     }
 
     template<typename F>
