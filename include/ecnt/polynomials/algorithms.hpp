@@ -1,7 +1,5 @@
 #pragma once
 #include <vector>
-template<typename I>
-using Matrix = std::vector<std::vector<I> >;
 using ull = unsigned long long;
 
 namespace ecnt::algorithms {
@@ -38,24 +36,6 @@ namespace ecnt::algorithms {
         for (long long d{2}; d * d <= n; ++d) if (n % d == 0) return false;
         return true;
     }
-
-    template<typename I>
-    Matrix<I> mul_matrix(Matrix<I> &L, Matrix<I> &R);
-
-    template<typename I>
-    Matrix<I> strassen_square(Matrix<I> &L, Matrix<I> &R);
-
-    template<typename I>
-    Matrix<I> mul_blocked(Matrix<I> &L, Matrix<I> &R, size_t m);
-
-    template<typename I>
-    Matrix<I> pad_mat(Matrix<I> &mat, size_t N);
-
-    template<typename I>
-    Matrix<I> add_mat(Matrix<I> &L, Matrix<I> &R);
-
-    template<typename I>
-    Matrix<I> sub_mat(Matrix<I> &L, Matrix<I> &R);
 
     ull random_ull(ull l, ull r);
 

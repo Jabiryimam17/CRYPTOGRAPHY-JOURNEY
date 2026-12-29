@@ -22,6 +22,8 @@ add_library(polynomials STATIC
         tests/polynomials_tests.cpp
         include/ecnt/fields/prime_field.hpp
         src/fields/prime_field.cpp
+        include/ecnt/matrix/matrix.hpp
+        src/matrix/matrix.cpp
         main.cpp
 )
 

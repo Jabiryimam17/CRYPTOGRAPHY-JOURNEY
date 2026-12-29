@@ -31,7 +31,8 @@ namespace ecnt::fields {
     }
 
     PrimeField PrimeField::operator*(const PrimeField& rhs) const {
-        return {(num*rhs.num)%p, p};
+        __extension__ typedef unsigned __int128 u128;
+        return {static_cast<ull>(static_cast<u128>(num) * rhs.num % p), p};
     }
 
     PrimeField PrimeField::operator/(const PrimeField& rhs) const {

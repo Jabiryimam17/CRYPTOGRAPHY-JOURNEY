@@ -2,8 +2,6 @@
 #pragma once
 #include <vector>
 
-template<typename I>
-using Matrix = std::vector<std::vector<I>>;
 #include "polynomial.hpp"
 namespace ecnt {
     template<typename F>

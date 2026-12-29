@@ -1,5 +1,6 @@
 #include <cmath>
 #include <ecnt/polynomials/polynomialmod.hpp>
+#include <ecnt/matrix/matrix.hpp>
 #include <stdexcept>
 #include <ecnt/fields/prime_field.hpp>
 #include <ecnt/polynomials/algorithms.hpp>
@@ -8,18 +9,18 @@
 namespace ecnt {
     template<typename F>
     PolynomialMod<F>::PolynomialMod(Polynomial<F> value, Polynomial<F> modulus):value(value), modulus(modulus) {
-        if (modulus == Polynomial<F>(F{0})) throw std::domain_error("Zero Polynomial Mod");
+        if (modulus.degree() == 0 && modulus.coefficients[0] == modulus.coefficients[0] - modulus.coefficients[0]) throw std::domain_error("Zero Polynomial Mod");
         this->value = this->value % this->modulus;
     }
 
     template<typename F>
-    PolynomialMod<F>::PolynomialMod(size_t n, Polynomial<F> modulus):value(n), modulus(modulus) {
-        if (modulus == Polynomial<F>(F{0})) throw std::domain_error("Zero Polynomial Mod");
+    PolynomialMod<F>::PolynomialMod(size_t n, Polynomial<F> modulus):value(std::vector<F>(n + 1, modulus.coefficients[0] - modulus.coefficients[0])), modulus(modulus) {
+        if (modulus.degree() == 0 && modulus.coefficients[0] == modulus.coefficients[0] - modulus.coefficients[0]) throw std::domain_error("Zero Polynomial Mod");
     }
 
     template<typename F>
     PolynomialMod<F>::PolynomialMod(F c, Polynomial<F> modulus):value(c), modulus(modulus) {
-        if (modulus == Polynomial<F>(F{0})) throw std::domain_error("Zero Polynomial Mod");
+        if (modulus.degree() == 0 && modulus.coefficients[0] == modulus.coefficients[0] - modulus.coefficients[0]) throw std::domain_error("Zero Polynomial Mod");
         this->value = this->value % this->modulus;
     }
 
@@ -35,7 +36,7 @@ namespace ecnt {
 
     template<typename F>
     F PolynomialMod<F>::evaluate(F x) const {
-        F res{F{0}};
+        F res{x - x};
 
         for (size_t i{degree() + 1}; i-- > 0;) res = res * x + value[i];
 
@@ -59,9 +60,7 @@ namespace ecnt {
 
     template<typename F>
     PolynomialMod<F> PolynomialMod<F>::operator/(const PolynomialMod& rhs) const {
-        auto res{algorithms::extended_gcd(rhs.value, rhs.modulus)};
-        if (res.g != Polynomial(F{1})) throw std::domain_error("Inverse not Found");
-        return {res.u * this->value, this->modulus};
+        return *this * rhs.inverse();
     }
 
     template<typename F>
@@ -69,7 +68,7 @@ namespace ecnt {
         if (e < 0) throw std::domain_error("Negative Exponent Not Allowed");
 
         PolynomialMod<F> base(*this);
-        PolynomialMod<F> result(F{1}, this->modulus);
+        PolynomialMod<F> result(algorithms::lift_scalar(1, modulus.coefficients[0] - modulus.coefficients[0]), this->modulus);
 
         while (e) {
             if (e & 1) result = result * base;
@@ -83,44 +82,53 @@ namespace ecnt {
     template<typename F>
     PolynomialMod<F> PolynomialMod<F>::inverse() const {
         auto res{algorithms::extended_gcd(this->value, this->modulus)};
-        if (res.g != Polynomial(F{1})) throw std::domain_error("Inverse not Found");
-        return {res.u, this->modulus};
+        const F lead{res.g.coefficients[0]};
+        if (res.g.degree() != 0 || lead == lead - lead) throw std::domain_error("Inverse not Found");
+        const F scale{algorithms::lift_scalar(1, lead) / lead};
+        if (!(lead * scale == algorithms::lift_scalar(1, lead)))
+            throw std::domain_error("Inverse not Found");
+        return {res.u * scale, this->modulus};
     }
 
     template<typename F>
     PolynomialMod<F> PolynomialMod<F>::operator()(const PolynomialMod &rhs) const {
-        // assert(modulus==rhs.modulus);
-        size_t n{modulus.degree()};
-        size_t m= std::sqrt(n-1)+1;
-        Matrix<F> B(m, std::vector<F>(m, F{0}));
-        for (size_t i{0}; i < n; i++) B[i/m][i%m] = (*this).value[i];
-        Matrix<F> A(m, std::vector<F>(n, F{0}));
-        PolynomialMod<F> HP{{F{1}}, this->modulus};
+        const size_t n{modulus.degree()};
+        if (n == 0) return *this;
+        const size_t m{static_cast<size_t>(std::sqrt(n - 1)) + 1};
+        const F _0{modulus[0] - modulus[0]};
+        Matrix<F> B(m, m, _0);
+        for (size_t i{0}; i < n; i++) B(i / m, i % m) = value[i];
+
+        Matrix<F> A(m, n, _0);
+        PolynomialMod<F> power{algorithms::lift_scalar(1, _0), modulus};
         for (size_t i{0}; i < m; i++) {
-            A[i]=HP.value.coefficients;
-            HP=HP*rhs;
+            const Polynomial<F> &C{power.value};
+            for (size_t j{0}; j < n; j++) A(i, j) = C[j];
+            power = power * rhs;
         }
-        Matrix<F> R{algorithms::mul_blocked(B, A, m)};
-        PolynomialMod<PolynomialMod<F>> BP(m-1, this->modulus);
-        for (size_t i{0}; i < m; i++) BP[i]=R[i];
-        PolynomialMod<F> FR(BP.evaluate(HP));
-        return FR;
+
+        const Matrix<F> R{B.multiply_blocked(A, m)};
+        std::vector<PolynomialMod<F>> coeffs;
+        coeffs.reserve(m);
+        for (size_t i{0}; i < m; i++) coeffs.emplace_back(Polynomial<F>(R.row(i)), modulus);
+        Polynomial<PolynomialMod<F>> BP(std::move(coeffs));
+        return BP.evaluate(power);
     }
 
 
     template<typename F>
     PolynomialMod<F> PolynomialMod<F>::fast_composition(unsigned long long n) const {
-        auto B{(*this)};
-        F _1{algorithms::lift_scalar(1, B[0])};
-        PolynomialMod<F> R{{_1-_1, _1}};
+        const F _0{modulus[0] - modulus[0]};
+        const F _1{algorithms::lift_scalar(1, _0)};
+        PolynomialMod<F> R{Polynomial<F>(std::vector<F>{_0, _1}), modulus};
+        PolynomialMod<F> B{*this};
         while (n) {
-            if (n&1) R=R(B);
-            n>>=1;
-            if (n) B=B(B);
+            if (n & 1) R = R(B);
+            n >>= 1;
+            if (n) B = B(B);
         }
         return R;
-
-    };
+    }
 
     template<typename F>
     bool PolynomialMod<F>::operator==(const PolynomialMod &rhs) const {

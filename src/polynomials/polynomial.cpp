@@ -1,8 +1,8 @@
-#include <ecnt/polynomials/polynomial.hpp>
-#include <stdexcept>
 #include <algorithm>
 #include <ecnt/fields/prime_field.hpp>
 #include <ecnt/polynomials/algorithms.hpp>
+#include <ecnt/polynomials/polynomial.hpp>
+#include <stdexcept>
 
 namespace ecnt {
     template<typename F>
@@ -10,29 +10,7 @@ namespace ecnt {
     };
 
     template<typename F>
-    Polynomial<F>::Polynomial(std::vector<F> coef) : coefficients(std::move(coef)) {
-        if (coefficients.empty()) coefficients.push_back(F{0});
-    }
-
-    template<typename F>
     Polynomial<F>::Polynomial(F c) : coefficients{c} {
-    }
-
-    template<typename F>
-    F Polynomial<F>::evaluate(F x) const {
-        F res{F{0}};
-
-        for (size_t i = degree() + 1; i-- > 0;)
-            res = res * x + (*this)[i];
-
-        return res;
-    }
-
-    template<typename F>
-    size_t Polynomial<F>::degree() const {
-        size_t n{coefficients.size() - 1};
-        while (n > 0 && coefficients[n] == F{0}) n--;
-        return n;
     }
 
     template<typename F>
@@ -49,9 +27,10 @@ namespace ecnt {
     Polynomial<F> Polynomial<F>::operator+(const Polynomial &rhs) const {
         auto pn{degree()}, qn{rhs.degree()};
         size_t rn{std::max(qn, pn)};
-        Polynomial<F> R(rn);
+        const F _0{coefficients[0] - coefficients[0]};
+        Polynomial<F> R(std::vector<F>(rn + 1, _0));
         for (size_t i{0}; i <= rn; i++) {
-            R[i] = (i <= pn ? (*this)[i] : F{0}) + (i <= qn ? rhs[i] : F{0});
+            R[i] = (i <= pn ? (*this)[i] : _0) + (i <= qn ? rhs[i] : _0);
         }
         return R;
     }
@@ -60,9 +39,10 @@ namespace ecnt {
     Polynomial<F> Polynomial<F>::operator-(const Polynomial &rhs) const {
         auto pn{degree()}, qn{rhs.degree()};
         size_t rn{std::max(pn, qn)};
-        Polynomial<F> R(rn);
+        const F _0{coefficients[0] - coefficients[0]};
+        Polynomial<F> R(std::vector<F>(rn + 1, _0));
         for (size_t i{0}; i <= rn; i++) {
-            R[i] = (i <= pn ? (*this)[i] : F{0}) - (i <= qn ? rhs[i] : F{0});
+            R[i] = (i <= pn ? (*this)[i] : _0) - (i <= qn ? rhs[i] : _0);
         }
         return R;
     }
@@ -71,7 +51,7 @@ namespace ecnt {
     Polynomial<F> Polynomial<F>::operator*(const Polynomial &rhs) const {
         auto pn{degree()}, qn{rhs.degree()};
         size_t rn{qn + pn};
-        Polynomial<F> R(rn);
+        Polynomial<F> R(std::vector<F>(rn + 1, coefficients[0] - coefficients[0]));
         for (size_t i{0}; i <= pn; i++) {
             for (size_t j{0}; j <= qn; j++) R[i + j] = R[i + j] + (*this)[i] * rhs[j];
         }
@@ -92,18 +72,16 @@ namespace ecnt {
     template<typename F>
     Polynomial<F> Polynomial<F>::operator/(const Polynomial &rhs) const {
         size_t pn{degree()}, dn{rhs.degree()};
-        if (rhs == Polynomial(dn)) throw std::domain_error("Polynomial division by zero");
+        const F _0{coefficients[0] - coefficients[0]};
+        if (dn == 0 && rhs[0] == _0) throw std::domain_error("Polynomial division by zero");
         size_t qn{pn >= dn ? pn - dn : 0};
-        Polynomial R(*this), Q(qn);
-        F inv_lead_d(F{1} / rhs[dn]);
+        Polynomial R(*this), Q(std::vector<F>(qn + 1, _0));
+        F inv_lead_d(algorithms::lift_scalar(1, _0) / rhs[dn]);
         for (size_t i{pn + 1}; i-- > dn;) {
-            if (R[i] == F{0}) continue;
+            if (R[i] == _0) continue;
             Q[i - dn] = R[i] * inv_lead_d;
             F mul{-Q[i - dn]};
             for (size_t j{0}; j <= dn; j++) R[j + i - dn] = R[j + i - dn] + mul * rhs[j];
-        }
-        if (dn == 0 && R[0] != F{0}) {
-            Q[0] = R[0] * inv_lead_d;
         }
         return Q;
     }
@@ -111,16 +89,17 @@ namespace ecnt {
     template<typename F>
     Polynomial<F> Polynomial<F>::operator%(const Polynomial &rhs) const {
         size_t pn{degree()}, dn{rhs.degree()};
-        if (rhs == Polynomial(dn)) throw std::domain_error("Polynomial division by zero polynomial");
+        const F _0{coefficients[0] - coefficients[0]};
+        if (dn == 0 && rhs[0] == _0) throw std::domain_error("Polynomial division by zero polynomial");
         Polynomial R(*this);
-        F inv_lead_d(F{1} / rhs[dn]);
+        F inv_lead_d(algorithms::lift_scalar(1, _0) / rhs[dn]);
         for (size_t i{pn + 1}; i-- > dn;) {
-            if (R[i] == F{0}) continue;
+            if (R[i] == _0) continue;
             F mul{-(R[i] * inv_lead_d)};
             for (size_t j{0}; j <= dn; j++) R[j + i - dn] = R[j + i - dn] + mul * rhs[j];
         }
         if (dn == 0) {
-            R[0] = F{0};
+            R[0] = _0;
         }
         return R;
     }
@@ -143,12 +122,6 @@ namespace ecnt {
             Q[i - 1] = coefficients[i] * algorithms::lift_scalar(static_cast<long long>(i), coefficients[i]);
         }
         return Q;
-    }
-
-    template<typename F>
-    F Polynomial<F>::operator[](size_t i) const {
-        size_t n{degree()};
-        return i <= n ? coefficients[i] : F{0};
     }
 
     template<typename F>

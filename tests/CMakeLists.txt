@@ -53,3 +53,14 @@ add_test(NAME elliptic_curves_tests COMMAND elliptic_curves_tests)
 add_test(NAME quartic_to_weierstrass_tests COMMAND quartic_to_weierstrass_tests)
 add_test(NAME two_char_tests COMMAND two_char_tests)
 add_test(NAME singular_curves_tests COMMAND singular_curves_tests)
+
+add_executable(matrix_tests
+        matrix_tests.cpp
+)
+
+target_link_libraries(matrix_tests
+        PRIVATE
+        polynomials
+)
+
+add_test(NAME matrix_tests COMMAND matrix_tests)
