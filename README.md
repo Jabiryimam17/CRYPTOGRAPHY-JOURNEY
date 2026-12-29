@@ -1,10 +1,30 @@
 # Cryptography Journey
 
-This repository documents my journey through **mathematical cryptography**, with a strong emphasis on understanding cryptographic systems **from first principles**.
+Cryptographic algorithms implemented in C++ while studying the mathematics behind them. This is **learning code, not for production use**.
 
-Rather than relying on black-box libraries, the goal of this project is to bridge the gap between **mathematical definitions**, **algorithms**, and **concrete implementations**, primarily using **C++**. Each component is approached as both a mathematical object and an engineering artifact.
+This repository documents my journey through **mathematical cryptography**, with a strong emphasis on understanding cryptographic systems **from first principles**. Rather than relying on black-box libraries, the goal is to bridge the gap between **mathematical definitions**, **algorithms**, and **concrete implementations**. Each component is approached as both a mathematical object and an engineering artifact, with an intentional focus on **depth over breadth**.
 
-This repository is intentionally focused on **depth over breadth**.
+---
+
+## Elliptic curves and pairings (`include/ecnt`, `src`)
+
+- Finite and extension fields, polynomial arithmetic, irreducible polynomials, and matrices
+- Elliptic curves in affine, projective, and Jacobian coordinates; characteristic-2 and singular curves; quartic and Weierstrass conversions
+- Point counting and Schoof's algorithm, division polynomials
+- Weil and Tate–Lichtenbaum pairings with Miller's algorithm
+
+## Foundations (`foundations/`)
+
+Merged from the `Introduction_to_mathematical_cryptography` branch as a standalone subproject with its own `CMakeLists.txt` (not currently wired into the root build).
+
+- Discrete logarithms: baby-step giant-step, Pohlig–Hellman
+- Factoring: quadratic sieve, Pollard's methods
+- RSA, Diffie–Hellman, ElGamal, DSA, and elliptic-curve variants
+- Uses OpenSSL for random numbers
+
+## Status
+
+Work in progress. Some targets do not build yet. The quadratic sieve works only on small inputs, because its last step can overflow 64 bits.
 
 ---
 
@@ -19,7 +39,7 @@ My motivation for this repository is to:
 - Build intuition for **why cryptographic systems work**, not just how to use them
 - Prepare for advanced areas such as **zero-knowledge proofs**, **verifiable computation**, and **protocol design**
 
-This work is inspired by studying texts such as *Introduction to Mathematical Cryptography* and zero-knowledge–focused literature, and by re-implementing the ideas they present.
+This work is inspired by studying texts such as those listed in [References](#references) and zero-knowledge–focused literature, and by re-implementing the ideas they present.
 
 ---
 
@@ -46,7 +66,7 @@ The code is not intended to be production-ready. Instead, it is written to be:
 
 ## Scope
 
-The repository explores foundational topics in cryptography, including (but not limited to):
+More broadly, the repository explores (and plans to cover over time) foundational topics in cryptography, including:
 
 - Number theory and modular arithmetic
 - The Euclidean and extended Euclidean algorithms
@@ -64,4 +84,11 @@ As the project evolves, it will increasingly focus on primitives and constructio
 - verifiable computation
 
 ---
+
+## References
+
+- Gallian, *Contemporary Abstract Algebra*
+- Ireland and Rosen, *A Classical Introduction to Modern Number Theory*
+- Hoffstein, Pipher and Silverman, *An Introduction to Mathematical Cryptography*
+- Washington, *Elliptic Curves*
 
